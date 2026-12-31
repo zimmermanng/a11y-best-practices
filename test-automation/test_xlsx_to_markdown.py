@@ -74,7 +74,8 @@ class ConvertWorkbookTests(unittest.TestCase):
                       <cellXfs count="2">
                         <xf fontId="0" fillId="0" borderId="0"/>
                         <xf fontId="1" fillId="1" borderId="1">
-                          <alignment horizontal="center" vertical="center" wrapText="1"/>
+                          <alignment horizontal="center" vertical="center"
+                            wrapText="1" textRotation="90"/>
                         </xf>
                       </cellXfs>
                     </styleSheet>""",
@@ -152,6 +153,11 @@ class ConvertWorkbookTests(unittest.TestCase):
                 ["example__01-first-sheet.html", "example__02-second.html"],
             )
             first_html = outputs[4].read_text(encoding="utf-8")
+            self.assertIn(
+                '<a href="https://github.com/zimmermanng/a11y-best-practices/'
+                'blob/main/test-automation/example.xlsx">example.xlsx</a>',
+                first_html,
+            )
             self.assertIn("<th scope=\"col\">Row</th>", first_html)
             self.assertIn("<th scope=\"col\">C</th>", first_html)
             self.assertIn("<th scope=\"col\">E</th>", first_html)
@@ -182,6 +188,9 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertIn("font-family: &#x27;Arial&#x27;", first_html)
             self.assertIn("background-color: #FFFF00", first_html)
             self.assertIn("border-bottom: 1px solid #0000FF", first_html)
+            self.assertIn("writing-mode: horizontal-tb", first_html)
+            self.assertIn("text-orientation: mixed", first_html)
+            self.assertNotIn("writing-mode: vertical", first_html)
             self.assertFalse(
                 (html_output_directory / "example__99-removed-sheet.html").exists()
             )
