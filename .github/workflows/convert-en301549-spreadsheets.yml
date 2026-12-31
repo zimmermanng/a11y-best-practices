@@ -19,15 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Export worksheets to Markdown and CSV
+      - name: Export worksheets to Markdown, CSV, and HTML
         run: python3 test-automation/xlsx_to_markdown.py
       - name: Commit generated exports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add test-automation/markdown test-automation/csv
+          git add test-automation/markdown test-automation/csv test-automation/html
           if git diff --cached --quiet; then
-            echo "Generated Markdown is already up to date."
+            echo "Generated exports are already up to date."
             exit 0
           fi
           git commit -m "Update EN 301 549 spreadsheet exports"

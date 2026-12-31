@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Export each worksheet in the EN 301 549 workbooks as Markdown and CSV."""
+"""Export each worksheet in the EN 301 549 workbooks as Markdown, CSV, and HTML."""
 
 import csv
+import html
 import io
 import posixpath
 import re
@@ -14,6 +15,7 @@ from xml.etree import ElementTree
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "markdown"
 CSV_OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "csv"
+HTML_OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "html"
 WORKBOOKS = (
     "test-automation/EN301549v4.1.1-ListOfCriteria.xlsx",
     "test-automation/EN301549v4.1.1-automation-matrix.en.xlsx",
@@ -118,6 +120,64 @@ def _render_csv(rows, max_column):
     return output.getvalue()
 
 
+def _render_html(workbook_name, sheet_name, rows, max_column):
+    title = html.escape(sheet_name)
+    source = html.escape(workbook_name)
+    columns = ["Row"] + [_column_name(column) for column in range(1, max_column + 1)]
+    lines = [
+        "<!doctype html>",
+        '<html lang="en">',
+        "<head>",
+        '  <meta charset="utf-8">',
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+        f"  <title>{title}</title>",
+        "</head>",
+        "<body>",
+        f"  <h1>{title}</h1>",
+        f'  <p>Source: <code>{source}</code></p>',
+    ]
+    if not rows:
+        lines.extend(["  <p>No data in this worksheet.</p>", "</body>", "</html>"])
+        return "\n".join(lines) + "\n"
+
+    lines.extend(
+        [
+            '  <div style="overflow-x: auto;">',
+            "    <table>",
+            "      <thead>",
+            "        <tr>"
+            + "".join(
+                f'<th scope="col">{html.escape(column)}</th>' for column in columns
+            )
+            + "</tr>",
+            "      </thead>",
+            "      <tbody>",
+        ]
+    )
+    for row_number, cells in rows:
+        values = [str(row_number)] + [
+            cells.get(column, "") for column in range(1, max_column + 1)
+        ]
+        rendered_values = [html.escape(value) for value in values]
+        lines.append(
+            '        <tr><th scope="row">'
+            + rendered_values[0]
+            + "</th>"
+            + "".join(f"<td>{value}</td>" for value in rendered_values[1:])
+            + "</tr>"
+        )
+    lines.extend(
+        [
+            "      </tbody>",
+            "    </table>",
+            "  </div>",
+            "</body>",
+            "</html>",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
 def _render_sheet(workbook_name, sheet_name, rows, max_column):
     lines = [f"# {sheet_name}", "", f"Source: `{workbook_name}`", ""]
     if not rows:
@@ -143,6 +203,7 @@ def convert_workbook(
     workbook_path,
     output_directory=OUTPUT_DIRECTORY,
     csv_output_directory=CSV_OUTPUT_DIRECTORY,
+    html_output_directory=HTML_OUTPUT_DIRECTORY,
 ):
     workbook_path = Path(workbook_path)
     if not workbook_path.is_file():
@@ -150,8 +211,10 @@ def convert_workbook(
 
     output_directory = Path(output_directory)
     csv_output_directory = Path(csv_output_directory)
+    html_output_directory = Path(html_output_directory)
     output_directory.mkdir(parents=True, exist_ok=True)
     csv_output_directory.mkdir(parents=True, exist_ok=True)
+    html_output_directory.mkdir(parents=True, exist_ok=True)
     workbook_stem = workbook_path.stem
 
     with zipfile.ZipFile(workbook_path) as archive:
@@ -170,6 +233,7 @@ def convert_workbook(
         shared_strings = _shared_strings(archive)
         sheet_outputs = []
         csv_outputs = []
+        html_outputs = []
         sheets = workbook.find(f"{{{MAIN_NS}}}sheets")
         if sheets is None:
             raise ValueError(f"No worksheets found in {workbook_path}")
@@ -189,17 +253,32 @@ def convert_workbook(
             sheet_outputs.append((filename, content))
             csv_filename = Path(filename).with_suffix(".csv").name
             csv_outputs.append((csv_filename, _render_csv(rows, max_column)))
+            html_filename = Path(filename).with_suffix(".html").name
+            html_outputs.append(
+                (
+                    html_filename,
+                    _render_html(
+                        workbook_path.name, sheet.get("name", ""), rows, max_column
+                    ),
+                )
+            )
 
     for old_output in output_directory.glob(f"{workbook_stem}__*.md"):
         old_output.unlink()
     for old_output in csv_output_directory.glob(f"{workbook_stem}__*.csv"):
         old_output.unlink()
+    for old_output in html_output_directory.glob(f"{workbook_stem}__*.html"):
+        old_output.unlink()
     for filename, content in sheet_outputs:
         (output_directory / filename).write_text(content, encoding="utf-8")
     for filename, content in csv_outputs:
         (csv_output_directory / filename).write_text(content, encoding="utf-8", newline="")
+    for filename, content in html_outputs:
+        (html_output_directory / filename).write_text(content, encoding="utf-8")
     return [output_directory / filename for filename, _ in sheet_outputs] + [
         csv_output_directory / filename for filename, _ in csv_outputs
+    ] + [
+        html_output_directory / filename for filename, _ in html_outputs
     ]
 
 
