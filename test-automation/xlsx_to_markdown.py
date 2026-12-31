@@ -330,17 +330,21 @@ def _style_attribute(style):
 
 
 def _column_width_ch(rows, column):
-    longest_line = max(
-        (
-            len(line.strip())
-            for _, cells in rows
-            for line in cells.get(column, "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
-        ),
-        default=0,
+    lengths = sorted(
+        len(line.strip())
+        for _, cells in rows
+        for line in cells.get(column, "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+        if line.strip()
+    )
+    # A lower-quartile representative prevents one long cell from widening the whole column.
+    typical_length = (
+        lengths[(len(lengths) - 1) * 3 // 4]
+        if len(lengths) > 1
+        else 0
     )
     return min(
         MAX_COLUMN_WIDTH_CH,
-        max(MIN_COLUMN_WIDTH_CH, longest_line + 2),
+        max(MIN_COLUMN_WIDTH_CH, typical_length + 2),
     )
 
 

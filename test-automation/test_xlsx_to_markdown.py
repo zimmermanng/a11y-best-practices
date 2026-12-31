@@ -87,9 +87,13 @@ class ConvertWorkbookTests(unittest.TestCase):
                       <c r="C1" t="s" s="1"><v>1</v></c>
                       <c r="E1" t="s"><v>2</v></c></row>
                       <row r="2"><c r="A2" t="inlineStr"><is><t></t></is></c></row>
-                      <row r="3"><c r="B3" t="b" s="1"><v>1</v></c></row>
+                      <row r="3"><c r="B3" t="b" s="1"><v>1</v></c>
+                      <c r="C3" t="inlineStr"><is><t>ok</t></is></c>
+                      <c r="E3" t="inlineStr"><is><t>short</t></is></c></row>
                       <row r="4"><c r="D4" t="inlineStr"><is><t></t></is></c></row>
-                      <row r="5"><c r="F5" t="s"><v>3</v></c></row>
+                      <row r="5"><c r="C5" t="inlineStr"><is><t>x</t></is></c>
+                      <c r="E5" t="inlineStr"><is><t>ok</t></is></c>
+                      <c r="F5" t="s"><v>3</v></c></row>
                       </sheetData>
                     </worksheet>""",
                 )
@@ -116,7 +120,7 @@ class ConvertWorkbookTests(unittest.TestCase):
             first_sheet = outputs[0].read_text(encoding="utf-8")
             self.assertIn("| Row | A | B | C | D | E | F |", first_sheet)
             self.assertIn("| 1 | Title |  | Value \\| <one> |  | This is a longer value that should wrap inside its cell |  |", first_sheet)
-            self.assertIn("| 3 |  | TRUE |  |", first_sheet)
+            self.assertIn("| 3 |  | TRUE | ok |  | short |", first_sheet)
             self.assertFalse((output_directory / "example__99-removed-sheet.md").exists())
 
             self.assertEqual(
@@ -139,9 +143,9 @@ class ConvertWorkbookTests(unittest.TestCase):
                         "",
                     ],
                     ["", "", "", "", "", ""],
-                    ["", "TRUE", "", "", "", ""],
+                    ["", "TRUE", "ok", "", "short", ""],
                     ["", "", "", "", "", ""],
-                    ["", "", "", "", "", "First line\nSecond line"],
+                    ["", "", "x", "", "ok", "First line\nSecond line"],
                 ],
             )
             self.assertFalse(
@@ -190,9 +194,9 @@ class ConvertWorkbookTests(unittest.TestCase):
                 '        <col style="width: 4rem">\n'
                 '        <col style="width: 8ch">\n'
                 '        <col style="width: 8ch">\n'
-                '        <col style="width: 15ch">\n'
-                '        <col style="width: 36ch">\n'
-                '        <col style="width: 13ch">',
+                '        <col style="width: 8ch">\n'
+                '        <col style="width: 8ch">\n'
+                '        <col style="width: 12ch">',
                 first_html,
             )
             self.assertIn("font-family: &#x27;Arial&#x27;", first_html)
