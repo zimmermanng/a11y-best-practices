@@ -74,7 +74,8 @@ class ConvertWorkbookTests(unittest.TestCase):
                       <cellXfs count="2">
                         <xf fontId="0" fillId="0" borderId="0"/>
                         <xf fontId="1" fillId="1" borderId="1">
-                          <alignment horizontal="center" vertical="center" wrapText="1"/>
+                          <alignment horizontal="center" vertical="center"
+                            wrapText="1" textRotation="90"/>
                         </xf>
                       </cellXfs>
                     </styleSheet>""",
@@ -187,6 +188,9 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertIn("font-family: &#x27;Arial&#x27;", first_html)
             self.assertIn("background-color: #FFFF00", first_html)
             self.assertIn("border-bottom: 1px solid #0000FF", first_html)
+            self.assertIn("writing-mode: horizontal-tb", first_html)
+            self.assertIn("text-orientation: mixed", first_html)
+            self.assertNotIn("writing-mode: vertical", first_html)
             self.assertFalse(
                 (html_output_directory / "example__99-removed-sheet.html").exists()
             )

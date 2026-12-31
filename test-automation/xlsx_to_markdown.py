@@ -236,8 +236,6 @@ def _cell_style_css(style, fonts, fills, borders, theme_colors):
             )
         if alignment.get("wrapText") == "1":
             rules.append("white-space: pre-wrap")
-        if alignment.get("textRotation") in ("90", "255"):
-            rules.append("writing-mode: vertical-rl")
         indent = alignment.get("indent")
         if indent and indent.isdigit() and int(indent):
             rules.append(f"padding-left: {int(indent) * 12}px")
@@ -366,7 +364,8 @@ def _render_html(workbook_name, sheet_name, rows, max_column, cell_styles=None):
         "min-width: max-content; width: max-content; }",
         "    th, td { border: 1px solid #8c959f; width: 12rem; max-width: 12rem; "
         "padding: .35rem .5rem; text-align: left; vertical-align: top; "
-        "white-space: normal; overflow-wrap: anywhere; }",
+        "white-space: normal; overflow-wrap: anywhere; "
+        "writing-mode: horizontal-tb; text-orientation: mixed; }",
         "    th:first-child, td:first-child { width: 4rem; max-width: 4rem; }",
         "    thead th { background: #f6f8fa; position: sticky; top: 0; }",
         "    tbody tr:nth-child(even) { background: #f6f8fa; }",
