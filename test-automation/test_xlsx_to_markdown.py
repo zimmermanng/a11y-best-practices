@@ -152,6 +152,11 @@ class ConvertWorkbookTests(unittest.TestCase):
                 ["example__01-first-sheet.html", "example__02-second.html"],
             )
             first_html = outputs[4].read_text(encoding="utf-8")
+            self.assertIn(
+                '<a href="https://github.com/zimmermanng/a11y-best-practices/'
+                'blob/main/test-automation/example.xlsx">example.xlsx</a>',
+                first_html,
+            )
             self.assertIn("<th scope=\"col\">Row</th>", first_html)
             self.assertIn("<th scope=\"col\">C</th>", first_html)
             self.assertIn("<th scope=\"col\">E</th>", first_html)
