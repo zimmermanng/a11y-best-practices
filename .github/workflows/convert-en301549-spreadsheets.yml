@@ -1,0 +1,34 @@
+name: Convert EN 301 549 spreadsheets
+
+on:
+  push:
+    paths:
+      - test-automation/EN301549v4.1.1-ListOfCriteria.xlsx
+      - test-automation/EN301549v4.1.1-automation-matrix.en.xlsx
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: convert-en301549-spreadsheets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert worksheets to Markdown
+        run: python3 test-automation/xlsx_to_markdown.py
+      - name: Commit generated Markdown
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test-automation/markdown
+          if git diff --cached --quiet; then
+            echo "Generated Markdown is already up to date."
+            exit 0
+          fi
+          git commit -m "Update EN 301 549 Markdown exports"
+          git push
