@@ -10,6 +10,7 @@ import unicodedata
 import zipfile
 from pathlib import Path
 from urllib.parse import quote
+from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 
@@ -83,6 +84,51 @@ def _cell_value(cell, shared_strings):
     if cell_type == "b":
         return "TRUE" if raw_value == "1" else "FALSE"
     return raw_value
+
+
+def _safe_hyperlink(target):
+    parsed = urlsplit(target)
+    if parsed.scheme.lower() in {"http", "https", "mailto"}:
+        return target
+    if target.startswith("//"):
+        return f"https:{target}"
+    if not parsed.scheme and re.match(r"^(?:www\.)?[\w-]+(?:\.[\w-]+)+(?:[:/]|$)", target):
+        return f"https://{target}"
+    return None
+
+
+def _worksheet_hyperlinks(archive, worksheet_path):
+    worksheet_root = ElementTree.fromstring(archive.read(worksheet_path))
+    relationship_path = posixpath.join(
+        posixpath.dirname(worksheet_path),
+        "_rels",
+        posixpath.basename(worksheet_path) + ".rels",
+    )
+    relationships = {}
+    if relationship_path in archive.namelist():
+        relationship_root = ElementTree.fromstring(archive.read(relationship_path))
+        for relationship in relationship_root.findall(
+            f"{{{PACKAGE_REL_NS}}}Relationship"
+        ):
+            relationships[relationship.get("Id")] = relationship
+
+    hyperlinks = {}
+    for hyperlink in worksheet_root.findall(
+        f".//{{{MAIN_NS}}}hyperlinks/{{{MAIN_NS}}}hyperlink"
+    ):
+        reference = hyperlink.get("ref", "").split(":", 1)[0]
+        if not re.fullmatch(r"[A-Z]+[1-9]\d*", reference):
+            continue
+        target = None
+        relationship_id = hyperlink.get(f"{{{DOC_REL_NS}}}id")
+        relationship = relationships.get(relationship_id)
+        if relationship is not None and relationship.get("TargetMode") == "External":
+            target = _safe_hyperlink(relationship.get("Target", ""))
+        elif hyperlink.get("location"):
+            target = f"#{quote(hyperlink.get('location'), safe='!$&\'()*+,;=:@/?')}"
+        if target:
+            hyperlinks[reference] = target
+    return hyperlinks
 
 
 def _theme_colors(archive):
@@ -294,7 +340,7 @@ def _worksheet_rows(archive, worksheet_path, shared_strings, styles):
             max_column = max(max_column, column)
         if cells:
             rows.append((row_number, cells))
-    return rows, max_column, cell_styles
+    return rows, max_column, cell_styles, _worksheet_hyperlinks(archive, worksheet_path)
 
 
 def _markdown_cell(value):
@@ -349,11 +395,19 @@ def _column_width_ch(rows, column):
     )
 
 
-def _render_html(workbook_name, sheet_name, rows, max_column, cell_styles=None):
+def _render_html(
+    workbook_name,
+    sheet_name,
+    rows,
+    max_column,
+    cell_styles=None,
+    cell_hyperlinks=None,
+):
     title = html.escape(sheet_name)
     source = html.escape(workbook_name)
     source_url = f"{SOURCE_FILE_URL}/{quote(workbook_name, safe='')}"
     cell_styles = cell_styles or {}
+    cell_hyperlinks = cell_hyperlinks or {}
     data_columns = [
         column
         for column in range(1, max_column + 1)
@@ -431,6 +485,13 @@ def _render_html(workbook_name, sheet_name, rows, max_column, cell_styles=None):
             )
             for value in values
         ]
+        for index, column in enumerate(data_columns, start=1):
+            target = cell_hyperlinks.get(f"{_column_name(column)}{row_number}")
+            if target and values[index].strip():
+                rendered_values[index] = (
+                    f'<a href="{html.escape(target, quote=True)}">'
+                    f"{rendered_values[index]}</a>"
+                )
         row_style_attribute = _style_attribute(cell_styles.get((row_number, 1), ""))
         lines.append(
             f'        <tr><th scope="row"{row_style_attribute}>'
@@ -551,7 +612,7 @@ def convert_workbook(
                 raise ValueError(
                     f"Worksheet file missing for sheet {sheet.get('name')!r}"
                 )
-            rows, max_column, cell_styles = _worksheet_rows(
+            rows, max_column, cell_styles, cell_hyperlinks = _worksheet_rows(
                 archive, worksheet_path, shared_strings, styles
             )
             filename = _sheet_filename(workbook_stem, index, sheet.get("name", ""))
@@ -571,6 +632,7 @@ def convert_workbook(
                         rows,
                         max_column,
                         cell_styles,
+                        cell_hyperlinks,
                     ),
                 )
             )
