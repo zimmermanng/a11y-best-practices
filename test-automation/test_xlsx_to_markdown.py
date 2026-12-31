@@ -15,12 +15,17 @@ class ConvertWorkbookTests(unittest.TestCase):
             workbook_path = root / "example.xlsx"
             output_directory = root / "markdown"
             csv_output_directory = root / "csv"
+            html_output_directory = root / "html"
             output_directory.mkdir()
             (output_directory / "example__99-removed-sheet.md").write_text(
                 "stale", encoding="utf-8"
             )
             csv_output_directory.mkdir()
             (csv_output_directory / "example__99-removed-sheet.csv").write_text(
+                "stale", encoding="utf-8"
+            )
+            html_output_directory.mkdir()
+            (html_output_directory / "example__99-removed-sheet.html").write_text(
                 "stale", encoding="utf-8"
             )
 
@@ -45,7 +50,7 @@ class ConvertWorkbookTests(unittest.TestCase):
                 archive.writestr(
                     "xl/sharedStrings.xml",
                     """<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-                      <si><t>Title</t></si><si><t>Value | one</t></si>
+                      <si><t>Title</t></si><si><t>Value | &lt;one&gt;</t></si>
                     </sst>""",
                 )
                 archive.writestr(
@@ -64,7 +69,10 @@ class ConvertWorkbookTests(unittest.TestCase):
                 )
 
             outputs = convert_workbook(
-                workbook_path, output_directory, csv_output_directory
+                workbook_path,
+                output_directory,
+                csv_output_directory,
+                html_output_directory,
             )
 
             self.assertEqual(
@@ -73,12 +81,12 @@ class ConvertWorkbookTests(unittest.TestCase):
             )
             first_sheet = outputs[0].read_text(encoding="utf-8")
             self.assertIn("| Row | A | B | C |", first_sheet)
-            self.assertIn("| 1 | Title |  | Value \\| one |", first_sheet)
+            self.assertIn("| 1 | Title |  | Value \\| <one> |", first_sheet)
             self.assertIn("| 3 |  | TRUE |  |", first_sheet)
             self.assertFalse((output_directory / "example__99-removed-sheet.md").exists())
 
             self.assertEqual(
-                [path.name for path in outputs[2:]],
+                [path.name for path in outputs[2:4]],
                 ["example__01-first-sheet.csv", "example__02-second.csv"],
             )
             with (csv_output_directory / outputs[2].name).open(
@@ -88,13 +96,26 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertEqual(
                 csv_rows,
                 [
-                    ["Title", "", "Value | one"],
+                    ["Title", "", "Value | <one>"],
                     ["", "", ""],
                     ["", "TRUE", ""],
                 ],
             )
             self.assertFalse(
                 (csv_output_directory / "example__99-removed-sheet.csv").exists()
+            )
+
+            self.assertEqual(
+                [path.name for path in outputs[4:]],
+                ["example__01-first-sheet.html", "example__02-second.html"],
+            )
+            first_html = outputs[4].read_text(encoding="utf-8")
+            self.assertIn("<th scope=\"col\">Row</th>", first_html)
+            self.assertIn("<th scope=\"col\">C</th>", first_html)
+            self.assertIn("<td>Value | &lt;one&gt;</td>", first_html)
+            self.assertIn("<th scope=\"row\">3</th>", first_html)
+            self.assertFalse(
+                (html_output_directory / "example__99-removed-sheet.html").exists()
             )
 
 
