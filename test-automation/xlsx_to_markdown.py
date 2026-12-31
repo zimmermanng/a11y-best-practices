@@ -331,12 +331,13 @@ def _style_attribute(style):
 
 def _column_width_ch(rows, column):
     lengths = sorted(
-        len(line.strip())
+        max(
+            (len(line.strip()) for line in cells.get(column, "").replace("\r\n", "\n").replace("\r", "\n").split("\n")),
+            default=0,
+        )
         for _, cells in rows
-        for line in cells.get(column, "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
-        if line.strip()
     )
-    # A lower-quartile representative prevents one long cell from widening the whole column.
+    # Include empty cells so sparse columns stay narrow despite occasional long values.
     typical_length = (
         lengths[(len(lengths) - 1) * 3 // 4]
         if len(lengths) > 1

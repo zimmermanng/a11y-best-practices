@@ -196,7 +196,7 @@ class ConvertWorkbookTests(unittest.TestCase):
                 '        <col style="width: 8ch">\n'
                 '        <col style="width: 8ch">\n'
                 '        <col style="width: 8ch">\n'
-                '        <col style="width: 12ch">',
+                '        <col style="width: 8ch">',
                 first_html,
             )
             self.assertIn("font-family: &#x27;Arial&#x27;", first_html)
