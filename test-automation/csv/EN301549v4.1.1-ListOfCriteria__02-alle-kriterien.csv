@@ -1,0 +1,456 @@
+English titles v3.2.1,Deutsche Bezeichner v3.2.1,English titles v4.1.1 2026-09,Level in v4.1.1 / WCAG 2.2,closed / open,Table ZA.1 (WAD web),Table ZA.2 (WAD mobile),WAD relevance for Web content & docs (Table ZA.1),WAD relevance for mobile apps & docs (Table ZA.2),Relevanz für STBs nach EAA (Tabellen in ZB.2 & ZB.3),SBTs nach eigenem Gutdünken,Relevanz für eBook-Reader nach EAA (Tabellen in ZB.2 & ZB.3),Relevanz für interaktive Kommunikationsterminals nach EAA (Tabellen in ZB.2 & ZB.3),Relevanz für interaktive Audio-Video-Terminals nach EAA (Tabellen in ZB.2 & ZB.3),Relevanz für Unterstützungsdienste nach EAA (Tabelle ZB.2),Relevanz für Services nach EAA (Tabellen in ZB.5),(1) Struktur und Semantik klar vorgeben,(2) Navigation und Orientierung erleichtern,(3) Bedienung durch Tastatur und Tasten unterstützen,(4) Nicht-visuelle Interaktion unterstützen,(5) Untertitel & Audiodeskription für Videos anbieten,(6) Farbeinsatz & Textgestaltung bedenken,"(7) Animationen, Ablenkungen, Flackern, Timeouts & Unterbrechungen vermeiden",(8) Formular-Eingaben erleichtern,(9) Mobile Geräte und besondere Eingabemethoden bedenken,"(10) Kommunikation per Text, Audio & Video unterstützen","(11) Support, Dokumentationen & generierte Inhalte bedenken",(12) Barrierefreiheitsfunktionen unterstützen (Plattform & Standards),"(13) Auffindbarkeit, Zugang, Feedbackmöglichkeit, Datenschutz","(14) Ausmaße, Abstände & Kraftaufwand im physischen Raum",Zeilensumme,Kategorie
+5.1.2.1 Closed functionality,,5.1.2.1 Closed functionality,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,,,,,,,,,,,"=IF(SUM(Q2:AD2)>0,SUM(Q2:AD2),"""")","=IF(SUM(Q2:AD2)<1,"""",Q2*1+R2*2+S2*3+T2*4+U2*5+V2*6+W2*7+X2*8+Y2*9+Z2*10+AA2*11+AB2*12+AC2*13+AD2*14)"
+5.1.2.2 Assistive technology ,,5.1.2.2 Assistive technology and closed functionality,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,,,,,,,,,,,,"=IF(SUM(Q3:AD3)<1,"""",Q3*1+R3*2+S3*3+T3*4+U3*5+V3*6+W3*7+X3*8+Y3*9+Z3*10+AA3*11+AB3*12+AC3*13+AD3*14)"
+5.1.3.1 Audio output of visual information,,5.1.3.1 Auditory output of visual information,shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.3.2 Auditory output delivery including speech,,5.1.3.2 Auditory output delivery including speech,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,,,,,,,,1,,,1,12
+5.1.3.3 Auditory output correlation,,5.1.3.3 Auditory output correlation,shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.3.4 Speech output user control,,5.1.3.4 Speech output user control,shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.3.5 Speech output automatic interruption,,5.1.3.5 Speech output automatic interruption,shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.3.6 Speech output for non-text content,,5.1.3.6 Auditory output for non-text content,shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.3.7 Speech output for video information,,5.1.3.7 Auditory output for video information,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+5.1.3.8 Masked entry,,5.1.3.8 Masked entry,shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.3.9 Private access to personal data,,5.1.3.9 Private access to personal data,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,,,,,,,,,1,,1,13
+5.1.3.10 Non-interfering audio output,,5.1.3.10 Non-interfering audio output,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+5.1.3.11 Private listening volume,,5.1.3.11 Private listening volume,shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.3.12 Speaker volume,,5.1.3.12 Speaker volume,shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.3.13 Volume reset,,5.1.3.13 Volume reset,shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.3.14 Spoken languages,,5.1.3.14 Spoken languages,shall,closed,,1,,1,1,1,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+5.1.3.15 Non-visual error identification,,5.1.3.15 Non-visual error identification,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+"5.1.3.16 Receipts, tickets, and transactional outputs",,"5.1.3.16 Receipts, tickets, and transactional outputs",shall,closed,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+5.1.4 Functionality closed to text enlargement,,5.1.4 Functionality closed to text enlargement,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+5.1.5 Visual output for auditory information,,5.1.5 Visual output for auditory information,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+5.1.6.1 Functionality closed to keyboards,,5.1.6.1 Functionality closed to keyboards,shall,closed,,1,,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+5.1.6.2 Input focus,,5.1.6.2 Input focus,shall,closed,,1,,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+5.1.7 Access without speech,,5.1.7 Access without speech,shall,closed,,1,,1,1,1,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+11.1.3.5.2 Identify input purpose (closed functionality),,5.1.8 Identify input purpose (closed functionality),shall,closed,,1,,1,1,1,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+5.2 Activation of accessibility features,5.2 Aktivierung von Barrierefreiheitsfunktionen,5.2 Activation of accessibility features,shall,,1,1,1,1,1,1,,,,,1,,1,,,,,,,,,,,,,1,2
+5.3 Biometrics,5.3 Biometrie,5.3 Biometrics,shall,,1,1,1,1,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+5.4 Preservation of accessibility information during conversion,5.4 Erhaltung von Barrierefreiheitsinformationen bei Konvertierung,5.4 Preservation of accessibility information during conversion,shall,,1,1,1,1,1,1,1,1,1,,1,,,,,,,,,,,1,,,,1,11
+5.5.1 Means of operation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.5.2 Operable parts discernibility,5.5.1 Möglichkeiten der Bedienung,5.5 Tactilely discernible operable parts,shall,,,,,,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+5.6.1 Tactile or auditory status,5.6.1 Taktiler oder auditiver Status,5.6.1 Tactile or auditory status,shall,,1,1,1,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+5.6.2 Visual status,5.6.2 Visueller Status,5.6.2 Visual status,shall,,1,1,1,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+5.7 Key repeat,5.7 Tastenwiederholung,5.7 Key repeat,shall,,1,1,1,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+5.8 Double-strike key acceptance,5.8 Annahme eines zweifachen Tastenanschlags,5.8 Double-strike key acceptance,shall,,1,1,1,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+5.9 Simultaneous user actions,5.9 Gleichzeitige Benutzerhandlungen,5.9 Simultaneous user actions,shall,,1,1,1,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+11.8.1 Content technology,,5.10.1 Content technology,shall,,1,1,1,1,,,,,,,1,,,,,,,,,,,1,,,,1,11
+11.8.2 Accessible content creation,,5.10.2 Accessible content creation ,shall,,1,1,1,1,,,,,,,1,,,,,,,,,,,1,,,,1,11
+11.8.3 Preservation of accessibility information in transformations,,5.10.3 Preservation of accessibility information in transformations,shall,,1,1,1,1,,,,,,,1,,,,,,,,,,,1,,,,1,11
+11.8.4 Repair assistance,,5.10.4 Repair assistance,shall,,1,1,1,1,,,,,,,1,,,,,,,,,,,1,,,,1,11
+11.8.5 Templates,,5.10.5 Templates,shall,,1,1,1,1,,,,,,,1,,,,,,,,,,,1,,,,1,11
+,,6.0.2 Communication client ,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+,,6.0.3 Communication system,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+,,6.0.4 System connecting to another communication system,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+,,6.0.5 System with roaming visiting client,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+,,6.0.6 Client in emergency communications,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+,,6.0.7 Emergency communications ,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+,,6.0.8 System with roaming visiting client in an emergency,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+,6.1 Audiobandbreite für Sprache,6.0.9 System with client in emergency visiting another country,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+,,6.1.1 Voice communication interoperability,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+6.1 Audio bandwidth for speech,,6.1.2 Audio bandwidth for capture and presentation for voice communication ,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.1.3 Audio presentation in attached listening devices for voice communication (recommendation),should,,,,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.1.4 Synchronization of subtitles (recommendation),should,,,,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+6.2.1.1 RTT communication,6.2.1.1 Textkommunikation in Echtzeit,6.2.1.1 RTT functionality,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.2.1.2 Concurrent voice and text,6.2.1.2 Gleichzeitige Sprache und Text,6.2.1.2 Concurrent voice and RTT,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.2.1.3 Single user action,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.2.2.1 Visually distinguishable display,,6.2.2.1 Distinguishable display,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.2.2.2 Programmatically determinable send and receive direction,6.2.2.1 Visuell unterscheidbare Anzeige von Textnachrichten,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.2.2.3 Speaker identification,,6.2.2.2 Active communicator indication,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.2.2.4 Visual indicator of Audio with RTT,6.2.2.2 Programmatisch unterscheidbare Anzeige von Textnachrichten,6.2.2.3 Indication of audio with RTT,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,6.2.2.3 Sprecheridentifizierung,6.2.2.4 Presentation of relative time order of text,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.2.2.5 Review of RTT communication contents,6.2.2.4 Echtzeitanzeige von Sprech-Aktivität,6.2.2.5 Review of RTT communication contents,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.2.3 DTMF touch-tone generation during RTT operations,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.2.4 RTT responsiveness,6.2.4 Reaktionsgeschwindigkeit der Echtzeit-Textkommunikation,6.2.4 RTT responsiveness,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.2.5 Adding and erasing of RTT input,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.2.6 Processing rate of RTT,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.2.7 Character representation,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.2.8 RTT input methods,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.2.9 RTT media establishment and use,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.2.3 Interoperability,,6.2.10 RTT interoperability,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.3 Caller ID,6.3 Anrufer-Identifizierung,6.3 Caller ID,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+6.4 Alternatives to voice-based services,6.4 Alternativen zu sprachbasierten Diensten,6.4 Alternatives to voice-based services,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.5.2 Resolution,6.5.2 Auflösung bei Videotelefonie,6.5.2 Resolution,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+6.5.3 Frame rate,6.5.3 Bildwiederholfrequenz bei Videotelefonie,6.5.3 Frame rate,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+6.5.4 Synchronization between audio and video,6.5.4 Synchronisierung zwischen Audio und Video,6.5.4 Synchronization between audio and video,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+6.5.5 Visual indicator of audio with video,6.5.5 Visueller Indikator für Audio bei Video,6.5.5 Indicator of audio with video,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+6.5.6 Speaker identification with video (sign language) communication,6.5.6 Sprecheridentifizierung mit Video (Gebärdensprache) Kommunikation,6.5.6 Indication of all active communication participants,shall,,1,1,1,1,,,,1,,,1,,,,,,,,,,1,,,,,1,10
+6.6 Alternatives to video-based services (recommendation),,6.6 Alternatives to video-based services (recommendation),should,,,,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.7.1 Total conversation provision,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+,,6.7.2 Total conversation interoperability,shall,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,,1,,,,,1,10
+7.1.1 Captioning playback,,7.1.1 Subtitle playback,shall,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+7.1.2 Captioning synchronization,,7.1.2 Subtitle synchronization,shall,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+7.1.3 Preservation of captioning,,7.1.3 Preservation of subtitles,shall,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+7.1.4 Captions characteristics,,7.1.4 Subtitle characteristics ,shall,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+7.1.5 Spoken subtitles,,7.1.5 Spoken subtitles,shall,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+7.2.1 Audio description playback,,7.2.1 Audio description playback,shall,,1,1,1,1,,,,,1,,1,,,,,1,,,,,,,,,,1,5
+7.2.2 Audio description synchronization,,7.2.2 Audio description synchronization,shall,,1,1,1,1,,,,,1,,1,,,,,1,,,,,,,,,,1,5
+7.2.3 Preservation of audio description,,7.2.3 Preservation of audio description,shall,,1,1,1,1,,,,,1,,1,,,,,1,,,,,,,,,,1,5
+7.3 User controls for captions and audio description,,7.3 User control of audiovisual accessibility features,shall,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+8.2.1.1 Speech volume range,,8.2.1.1 Speech volume gain,shall,,,,,,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+8.2.1.2 Incremental volume control,,8.2.1.2 Incremental volume control,shall,,,,,,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+8.2.2.1 Fixed-line devices,,8.2.2.1 Fixed-line devices and handsets,shall,,,,,,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+8.2.2.2 Wireless communication devices,,8.2.2.2 Wireless communication devices,shall,,,,,,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+8.3.5 Visibility,,8.3.2 Display screen location,shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+,,8.3.3.1 Presentation of information necessary for the operation of stationary ICT (no design restrictions),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+,,8.3.3.2 Presentation of information necessary for the operation of stationary ICT (with design restrictions),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+,,"8.3.5.1 Control location (vertical, no design restrictions)",shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+,,"8.3.5.2 Control location (vertical, with design restrictions)",shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+,,8.3.6 Control location (horizontal),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+,,8.3.7.1 Reach depth (no design restrictions),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+,,8.3.7.2 Reach depth (with design restrictions),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+8.3.1 Forward or side reach,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.2.1 Unobstructed high forward reach,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.2.2 Unobstructed low forward reach,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.2.3.1 Clear space,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.2.3.2 Obstructed (< 510 mm) forward reach,,8.3.9.2 Obstructed forward reach (no design constraints),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+8.3.2.3.3 Obstructed (< 635 mm) forward reach,,8.3.9.3 Obstructed forward reach (with design constraints),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+8.3.3.1 Unobstructed high side reach,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.3.2 Unobstructed low side reach,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.3.3.1 Obstructed (≤ 255 mm) side reach,,8.3.10.2 Obstructed side reach (no design constraints),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+8.3.3.3.2 Obstructed (≤ 610 mm) side reach,,8.3.10.3 Obstructed side reach (with design constraints),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+8.3.2.4 Knee and toe clearance width,,8.3.11.1 Free space underneath stationary ICT with or without an obstruction (no design constraints),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+8.3.2.5 Toe clearance,,8.3.11.2 Free space underneath stationary ICT with or without an obstruction (with design constraints),shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+8.3.2.6 Knee clearance,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.4.1 Change in level,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.4.2 Clear floor or ground space,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.4.3.1 General (on approach),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.4.3.2 Forward approach,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.4.3.3 Parallel approach,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.3.6 Installation instructions,,8.3.14 Installation instructions,shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,1,,,,1,11
+8.4.1 Numeric keys,,8.4.1 Numeric keys,shall,,,,,,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+8.4.2.1 Means of operation of mechanical parts,,8.4.2.1 Means of operation,shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+8.4.2.2 Force of operation of mechanical parts,,8.4.2.2 Force of operation of operable parts,shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,,,1,1,14
+"8.4.3 Keys, tickets and fare cards",,"8.4.3 Keys, tickets and fare cards",shall,,,,,,1,1,,,,,1,,,,1,,,,,,,,,,,1,4
+8.5 Tactile indication of speech mode,,8.5 Tactile indication of speech mode,shall,,,,,,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+8.1.2 Standard connections,,8.6 Standard connections,shall,,,,,,1,1,1,1,1,,1,,,,,,,,,,,,1,,,1,12
+8.1.3 Colour,,8.7 Colour on hardware,shall,,,,,,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+,,8.8 Contrast on hardware,shall,,,,,,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.1.1 Non-text content,,9.1.1.1 Non-text content,A,,1,,1,,1,,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+9.1.2.1 Audio-only and video-only (pre-recorded),,9.1.2.1 Audio-only and video-only (pre-recorded),A,,1,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.2.2 Captions (pre-recorded),,9.1.2.2 Subtitles (pre-recorded),A,,1,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.2.3 Audio description or media alternative (pre-recorded),,9.1.2.3 Audio description or media alternative (pre-recorded),A,,1,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.2.4 Captions (live),,9.1.2.4 Subtitles (live),AA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.2.5 Audio description (pre-recorded),,9.1.2.5 Audio description (pre-recorded),AA,,1,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.2.6 Sign Language (Prerecorded),,9.1.2.6 Sign Language (Prerecorded),AAA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.2.7 Extended Audio Description (Prerecorded),,9.1.2.7 Extended Audio Description (Prerecorded),AAA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.2.8 Media Alternative (Prerecorded),,9.1.2.8 Media Alternative (Prerecorded),AAA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.2.9 Audio-only (Live),,9.1.2.9 Audio-only (Live),AAA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.3.1 Info and relationships,,9.1.3.1 Info and relationships,A,,1,,1,,1,,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+9.1.3.2 Meaningful sequence,,9.1.3.2 Meaningful sequence,A,,1,,1,,1,,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+9.1.3.3 Sensory characteristics,,9.1.3.3 Sensory characteristics,A,,1,,1,,1,,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+9.1.3.4 Orientation,,9.1.3.4 Orientation,AA,,1,,1,,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+9.1.3.5 Identify input purpose,,9.1.3.5 Identify input purpose,AA,,1,,1,,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+9.1.3.6 Identify Purpose,,9.1.3.6 Identify Purpose,AAA,,,,1,,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+9.1.4.1 Use of colour,,9.1.4.1 Use of colour,A,,1,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.2 Audio control,,9.1.4.2 Audio control,A,,1,,1,,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+9.1.4.3 Contrast (minimum),,9.1.4.3 Contrast (minimum),AA,,1,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.4 Resize text,,9.1.4.4 Resize text,AA,,1,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.5 Images of text,,9.1.4.5 Images of text,AA,,1,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.6 Contrast (Enhanced),,9.1.4.6 Contrast (Enhanced),AAA,,,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.7 Low or No Background Audio,,9.1.4.7 Low or No Background Audio,AAA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+9.1.4.8 Visual Presentation,,9.1.4.8 Visual Presentation,AAA,,,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.9 Images of Text (No Exception),,9.1.4.9 Images of Text (No Exception),AAA,,,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.10 Reflow,,9.1.4.10 Reflow,AA,,1,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.11 Non-text contrast,,9.1.4.11 Non-text contrast,AA,,1,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.12 Text spacing,,9.1.4.12 Text spacing,AA,,1,,1,,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+9.1.4.13 Content on hover or focus,,9.1.4.13 Content on hover or focus,AA,,1,,1,,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+9.2.1.1 Keyboard,,9.2.1.1 Keyboard,A,,1,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+9.2.1.2 No keyboard trap,,9.2.1.2 No keyboard trap,A,,1,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+9.2.1.3 Keyboard (No Exception),,9.2.1.3 Keyboard (No Exception),AAA,,,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+9.2.1.4 Character key shortcuts,,9.2.1.4 Character key shortcuts,A,,1,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+9.2.2.1 Timing adjustable,,9.2.2.1 Timing adjustable,A,,1,,1,,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+"9.2.2.2 Pause, stop, hide",,"9.2.2.2 Pause, stop, hide",A,,1,,1,,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+9.2.2.3 No Timing,,9.2.2.3 No Timing,AAA,,,,1,,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+9.2.2.4 Interruptions,,9.2.2.4 Interruptions,AAA,,,,1,,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+9.2.2.5 Re-authenticating,,9.2.2.5 Re-authenticating,AAA,,,,1,,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+9.2.2.6 Timeouts,,9.2.2.6 Timeouts,AAA,,,,1,,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+9.2.3.1 Three flashes or below threshold,,9.2.3.1 Three flashes or below threshold,A,,1,,1,,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+9.2.3.2 Three Flashes,,9.2.3.2 Three Flashes,AAA,,,,1,,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+9.2.3.3 Animation from Interactions,,9.2.3.3 Animation from Interactions,AAA,,,,1,,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+9.2.4.1 Bypass blocks,,9.2.4.1 Bypass blocks,A,,1,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+9.2.4.2 Page titled,,9.2.4.2 Page titled,A,,1,,1,,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+9.2.4.3 Focus order,,9.2.4.3 Focus order,A,,1,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+9.2.4.4 Link purpose (in context),,9.2.4.4 Link purpose (in context),A,,1,,1,,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+9.2.4.5 Multiple ways,,9.2.4.5 Multiple ways,AA,,1,,1,,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+9.2.4.6 Headings and labels,,9.2.4.6 Headings and labels,AA,,1,,1,,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+9.2.4.7 Focus visible,,9.2.4.7 Focus visible,AA,,1,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+9.2.4.8 Location,,9.2.4.8 Location,AAA,,,,1,,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+9.2.4.9 Link Purpose (Link Only),,9.2.4.9 Link Purpose (Link Only),AAA,,,,1,,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+9.2.4.10 Section Headings,,9.2.4.10 Section Headings,AAA,,,,1,,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+,,9.2.4.11 Focus not obscured (minimum),AA,,1,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+,,9.2.4.12 Focus Not Obscured (Enhanced),AAA,,,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+,,9.2.4.13 Focus Appearance,AAA,,,,1,,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+9.2.5.1 Pointer gestures,,9.2.5.1 Pointer gestures,A,,1,,1,,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+9.2.5.2 Pointer cancellation,,9.2.5.2 Pointer cancellation,A,,1,,1,,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+9.2.5.3 Label in name,,9.2.5.3 Label in name,A,,1,,1,,1,,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+9.2.5.4 Motion actuation,,9.2.5.4 Motion actuation,A,,1,,1,,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+9.2.5.5 Target Size (Enhanced),,9.2.5.5 Target Size (Enhanced),AAA,,,,1,,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+9.2.5.6 Concurrent Input Mechanisms,,9.2.5.6 Concurrent Input Mechanisms,AAA,,,,1,,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+,,9.2.5.7 Dragging movements,AA,,1,,1,,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+,,9.2.5.8 Target size (minimum),AA,,1,,1,,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+9.3.1.1 Language of page,,9.3.1.1 Language of page,A,,1,,1,,,,,,,,1,1,,,,,,,,,,,,,,1,1
+9.3.1.2 Language of parts,,9.3.1.2 Language of parts,AA,,1,,1,,,,,,,,1,1,,,,,,,,,,,,,,1,1
+9.3.1.3 Unusual Words,,9.3.1.3 Unusual Words,AAA,,,,1,,,,,,,,1,,,,,,1,,,,,,,,,1,6
+9.3.1.4 Abbreviations,,9.3.1.4 Abbreviations,AAA,,,,1,,,,,,,,1,,,,,,1,,,,,,,,,1,6
+9.3.1.5 Reading Level,,9.3.1.5 Reading Level,AAA,,,,1,,,,,,,,1,,,,,,1,,,,,,,,,1,6
+9.3.1.6 Pronunciation,,9.3.1.6 Pronunciation,AAA,,,,1,,,,,,,,1,,,,,,1,,,,,,,,,1,6
+9.3.2.1 On focus,,9.3.2.1 On focus,A,,1,,1,,,,,,,,1,,,1,,,,,,,,,,,,1,3
+9.3.2.2 On input,,9.3.2.2 On input,A,,1,,1,,,,,,,,1,,,1,,,,,,,,,,,,1,3
+9.3.2.3 Consistent navigation,,9.3.2.3 Consistent navigation,AA,,1,,1,,1,,,,,,1,,1,,,,,,,,,,,,,1,2
+9.3.2.4 Consistent identification,,9.3.2.4 Consistent identification,AA,,1,,1,,1,,,,,,1,,1,,,,,,,,,,,,,1,2
+9.3.2.5 Change on Request,,9.3.2.5 Change on Request,AAA,,,,1,,,,,,,,1,,,1,,,,,,,,,,,,1,3
+,,9.3.2.6 Consistent help,A,,1,,1,,,,,,,,1,,1,,,,,,,,,,,,,1,2
+9.3.3.1 Error identification,,9.3.3.1 Error identification,A,,1,,1,,,,,,,,1,,,,,,,,1,,,,,,,1,8
+9.3.3.2 Labels or instructions,,9.3.3.2 Labels or instructions,A,,1,,1,,,,,,,,1,,,,,,,,1,,,,,,,1,8
+9.3.3.3 Error suggestion,,9.3.3.3 Error suggestion,AA,,1,,1,,,,,,,,1,,,,,,,,1,,,,,,,1,8
+"9.3.3.4 Error prevention (legal, financial, data)",,"9.3.3.4 Error prevention (legal, financial, data)",AA,,1,,1,,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+9.3.3.5 Help,,9.3.3.5 Help,AAA,,,,1,,,,,,,,1,,,,,,,,1,,,,,,,1,8
+9.3.3.6 Error Prevention (All),,9.3.3.6 Error Prevention (All),AAA,,,,1,,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+,,9.3.3.7 Redundant entry,A,,1,,1,,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+,,9.3.3.8 Accessible authentication (minimum),AA,,1,,1,,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+,,9.3.3.9 Accessible Authentication (Enhanced),AAA,,,,1,,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+9.4.1.1 Parsing,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+"9.4.1.2 Name, role, value",,"9.4.1.2 Name, role, value",A,,1,,1,,1,,1,1,1,1,1,1,,,,,,,,,,,,,,1,1
+9.4.1.3 Status messages,,9.4.1.3 Status messages,AA,,1,,1,,1,,1,1,1,1,1,1,,,,,,,,,,,,,,1,1
+9.6 WCAG conformance requirements,,9.6 WCAG conformance requirements,shall,,1,,1,,,,,,,,1,,,,,,,,,,,,,,,,
+,,9.7 User preferences for web pages,shall,,1,,1,,,,,,,,1,,,,,,,,,,,,1,,,1,12
+10.1.1.1 Non-text content,,10.1.1.1 Non-text content,A,,1,1,1,1,1,,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+10.1.2.1 Audio-only and video-only (pre-recorded),,10.1.2.1 Audio-only and video-only (pre-recorded),A,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.2.2 Captions (pre-recorded),,10.1.2.2 Subtitles (pre-recorded),A,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.2.3 Audio description or media alternative (pre-recorded),,10.1.2.3 Audio description or media alternative (pre-recorded),A,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.2.4 Captions (live),,10.1.2.4 Subtitles (live),AA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.2.5 Audio description (pre-recorded),,10.1.2.5 Audio description (pre-recorded),AA,,1,1,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.2.6 Sign Language (Prerecorded),,10.1.2.6 Sign Language (Prerecorded),AAA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.2.7 Extended Audio Description (Prerecorded),,10.1.2.7 Extended Audio Description (Prerecorded),AAA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.2.8 Media Alternative (Prerecorded),,10.1.2.8 Media Alternative (Prerecorded),AAA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.2.9 Audio-only (Live),,10.1.2.9 Audio-only (Live),AAA,,,,1,,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.3.1 Info and relationships,,10.1.3.1 Info and relationships,A,,1,1,1,1,1,,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+10.1.3.2 Meaningful sequence,,10.1.3.2 Meaningful sequence,A,,1,1,1,1,1,,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+10.1.3.3 Sensory characteristics,,10.1.3.3 Sensory characteristics,A,,1,1,1,1,1,,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+10.1.3.4 Orientation,,10.1.3.4 Orientation,AA,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+10.1.3.5 Identify input purpose,,10.1.3.5 Identify input purpose,AA,,1,1,1,1,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+10.1.3.6 Identify Purpose,,10.1.3.6 Identify Purpose,AAA,,,,1,1,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+10.1.4.1 Use of colour,,10.1.4.1 Use of colour,A,,1,1,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.2 Audio control,,10.1.4.2 Audio control,A,,1,1,1,1,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+10.1.4.3 Contrast (minimum),,10.1.4.3 Contrast (minimum),AA,,1,1,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.4 Resize text,,10.1.4.4 Resize text,AA,,1,1,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.5 Images of text,,10.1.4.5 Images of text,AA,,1,1,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.6 Contrast (Enhanced),,10.1.4.6 Contrast (Enhanced),AAA,,,,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.7 Low or No Background Audio,,10.1.4.7 Low or No Background Audio,AAA,,,,1,1,1,,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+10.1.4.8 Visual Presentation,,10.1.4.8 Visual Presentation,AAA,,,,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.9 Images of Text (No Exception),,10.1.4.9 Images of Text (No Exception),AAA,,,,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.10 Reflow,,10.1.4.10 Reflow,AA,,1,1,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.11 Non-text contrast,,10.1.4.11 Non-text contrast,AA,,1,1,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.12 Text spacing,,10.1.4.12 Text spacing,AA,,1,1,1,1,1,,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+10.1.4.13 Content on hover or focus,,10.1.4.13 Content on hover or focus,AA,,1,1,1,1,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+10.2.1.1 Keyboard,,10.2.1.1 Keyboard,A,,1,1,1,1,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+10.2.1.2 No keyboard trap,,10.2.1.2 No keyboard trap,A,,1,1,1,1,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+10.2.1.3 Keyboard (No Exception),,10.2.1.3 Keyboard (No Exception),AAA,,,,1,1,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+10.2.1.4 Character key shortcuts,,10.2.1.4 Character key shortcuts,A,,1,1,1,1,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+10.2.2.1 Timing adjustable,,10.2.2.1 Timing adjustable,A,,1,1,1,1,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+"10.2.2.2 Pause, stop, hide",,"10.2.2.2 Pause, stop, hide",A,,1,1,1,1,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+10.2.2.3 No Timing,,10.2.2.3 No Timing,AAA,,,,1,1,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+10.2.2.4 Interruptions,,10.2.2.4 Interruptions,AAA,,,,1,1,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+10.2.2.5 Re-authenticating,,10.2.2.5 Re-authenticating,AAA,,,,1,1,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+10.2.2.6 Timeouts,,10.2.2.6 Timeouts,AAA,,,,1,1,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+10.2.3.1 Three flashes or below threshold,,10.2.3.1 Three flashes or below threshold,A,,1,1,1,1,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+10.2.3.2 Three Flashes,,10.2.3.2 Three Flashes,AAA,,,,1,1,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+10.2.3.3 Animation from Interactions,,10.2.3.3 Animation from Interactions,AAA,,,,1,1,1,,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+10.2.4.2 Document titled,,10.2.4.2 Non-web document titled,A,,1,1,1,1,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+10.2.4.3 Focus order,,10.2.4.3 Focus order,A,,1,1,1,1,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+10.2.4.4 Link purpose (in context),,10.2.4.4 Link purpose (in context),A,,1,1,1,1,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+10.2.4.6 Headings and labels,,10.2.4.6 Headings and labels,AA,,1,1,1,1,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+10.2.4.7 Focus visible,,10.2.4.7 Focus visible,AA,,1,1,1,1,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+10.2.4.8 Location,,10.2.4.8 Location,AAA,,,,1,1,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+10.2.4.9 Link Purpose (Link Only),,10.2.4.9 Link Purpose (Link Only),AAA,,,,1,1,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+10.2.4.10 Section Headings,,10.2.4.10 Section Headings,AAA,,,,1,1,1,,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+,,10.2.4.11 Focus not obscured (minimum),AA,,1,1,1,1,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+10.2.4.12 Focus Not Obscured (Enhanced),,10.2.4.12 Focus Not Obscured (Enhanced),AAA,,,,1,1,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+10.2.4.13 Focus Appearance,,10.2.4.13 Focus Appearance,AAA,,,,1,1,1,,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+10.2.5.1 Pointer gestures,,10.2.5.1 Pointer gestures,A,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+10.2.5.2 Pointer cancellation,,10.2.5.2 Pointer cancellation,A,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+10.2.5.3 Label in name,,10.2.5.3 Label in name,A,,1,1,1,1,1,,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+10.2.5.4 Motion actuation,,10.2.5.4 Motion actuation,A,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+10.2.5.5 Target Size (Enhanced),,10.2.5.5 Target Size (Enhanced),AAA,,,,1,1,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+10.2.5.6 Concurrent Input Mechanisms,,10.2.5.6 Concurrent Input Mechanisms,AAA,,,,1,1,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+,,10.2.5.7 Dragging movements,AA,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+,,10.2.5.8 Target size (minimum),AA,,1,1,1,1,1,,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+10.3.1.1 Language of document,,10.3.1.1 Language of non-web document,A,,1,1,1,1,,,,,,,1,1,,,,,,,,,,,,,,1,1
+10.3.1.2 Language of parts,,10.3.1.2 Language of parts,AA,,1,1,1,1,,,,,,,1,1,,,,,,,,,,,,,,1,1
+10.3.1.3 Unusual Words,,10.3.1.3 Unusual Words,AAA,,,,1,1,,,,,,,1,1,,,,,,,,,,,,,,1,1
+10.3.1.4 Abbreviations,,10.3.1.4 Abbreviations,AAA,,,,1,1,,,,,,,1,1,,,,,,,,,,,,,,1,1
+10.3.1.5 Reading Level,,10.3.1.5 Reading Level,AAA,,,,1,1,,,,,,,1,1,,,,,,,,,,,,,,1,1
+10.3.1.6 Pronunciation,,10.3.1.6 Pronunciation,AAA,,,,1,1,,,,,,,1,1,,,,,,,,,,,,,,1,1
+10.3.2.1 On focus,,10.3.2.1 On focus,A,,1,1,1,1,,,,,,,1,,,1,,,,,,,,,,,,1,3
+10.3.2.2 On input,,10.3.2.2 On input,A,,1,1,1,1,,,,,,,1,,,1,,,,,,,,,,,,1,3
+,,10.3.2.3 Consistent navigation,AA,,1,1,1,1,1,,,,,,1,,1,,,,,,,,,,,,,1,2
+,,10.3.2.4 Consistent identification,AA,,1,1,1,1,1,,,,,,1,,1,,,,,,,,,,,,,1,2
+10.3.2.5 Change on Request,,10.3.2.5 Change on Request,AAA,,,,1,1,,,,,,,1,,,1,,,,,,,,,,,,1,3
+,,10.3.2.6 Consistent help,A,,1,1,1,1,,,,,,,1,,1,,,,,,,,,,,,,1,2
+10.3.3.1 Error identification,,10.3.3.1 Error identification,A,,1,1,1,1,,,,,,,1,,,,,,,,1,,,,,,,1,8
+10.3.3.2 Labels or instructions,,10.3.3.2 Labels or instructions,A,,1,1,1,1,,,,,,,1,,,,,,,,1,,,,,,,1,8
+10.3.3.3 Error suggestion,,10.3.3.3 Error suggestion,AA,,1,1,1,1,,,,,,,1,,,,,,,,1,,,,,,,1,8
+"10.3.3.4 Error prevention (legal, financial, data)",,"10.3.3.4 Error prevention (legal, financial, data)",AA,,1,1,1,1,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+10.3.3.5 Help,,10.3.3.5 Help,AAA,,,,1,1,,,,,,,1,,,,,,,,1,,,,,,,1,8
+10.3.3.6 Error Prevention (All),,10.3.3.6 Error Prevention (All),AAA,,,,1,1,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+,,10.3.3.7 Redundant entry,A,,1,1,1,1,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+,,10.3.3.8 Accessible authentication (minimum),AA,,1,1,1,1,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+10.3.3.9 Accessible Authentication (Enhanced),,10.3.3.9 Accessible Authentication (Enhanced),AAA,,,,,1,1,,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+10.4.1.1 Parsing,10.4.1.1 Syntaxanalyse,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+"10.4.1.2 Name, role, value",,"10.4.1.2 Name, role, value",A,,1,1,1,1,1,,1,1,1,1,1,1,,,,,,,,,,,,,,1,1
+10.4.1.3 Status messages,,10.4.1.3 Status messages,AA,,1,1,1,1,1,,1,1,1,1,1,1,,,,,,,,,,,,,,1,1
+10.5 Subtitle positioning (recommendation),,10.5 Subtitle positioning (recommendation),should,,,,1,1,,,,,,,1,,,,,1,,,,,,,,,,1,5
+10.6 Audio description timing (recommendation),,10.6 Audio description timing (recommendation),should,,,,1,,,,,,,,1,,,,,1,,,,,,,,,,1,5
+,,10.7 User preferences for non-web documents,shall,,1,1,1,1,,,,,,,1,,,,,,,,,,,,1,,,1,12
+11.1.1.1.1 Non-text content (open functionality),,11.1.1.1 Non-text content,A,open,,1,,1,1,1,1,1,1,,1,,,,1,,,,,,,,,,,1,4
+11.1.1.1.2 Non-text content (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.1.2.1.1 Audio-only and video-only (pre-recorded - open functionality),,11.1.2.1 Audio-only and video-only (pre-recorded),A,open,,1,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.2.1.2.1 Pre-recorded audio-only (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.1.2.1.2.2 Pre-recorded video-only (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.1.2.2 Captions (pre-recorded),,11.1.2.2 Subtitles (pre-recorded),A,,,1,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.2.3.1 Audio description or media alternative (pre-recorded - open functionality),,11.1.2.3 Audio description or media alternative (pre-recorded),A,open,,1,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.2.3.2 Audio description or media alternative (pre-recorded - closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.1.2.4 Captions (live),,11.1.2.4 Subtitles (live),AA,,,,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.2.5 Audio description (pre-recorded),,11.1.2.5 Audio description (pre-recorded),AA,,,1,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.2.6 Sign Language (Prerecorded),,11.1.2.6 Sign Language (Prerecorded),AAA,,,,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.2.7 Extended Audio Description (Prerecorded),,11.1.2.7 Extended Audio Description (Prerecorded),AAA,,,,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.2.8 Media Alternative (Prerecorded),,11.1.2.8 Media Alternative (Prerecorded),AAA,,,,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.2.9 Audio-only (Live),,11.1.2.9 Audio-only (Live),AAA,,,,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.3.1.1 Info and relationships (open functionality),,11.1.3.1 Info and relationships,A,open,,1,,1,1,1,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+11.1.3.1.2 Info and relationships (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.1.3.2.1 Meaningful sequence (open functionality),,11.1.3.2 Meaningful sequence,A,open,,1,,1,1,1,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+11.1.3.2.2 Meaningful sequence (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"=IF(SUM(Q322:AD322)>0,SUM(Q322:AD322),"""")",
+11.1.3.3 Sensory characteristics,,11.1.3.3 Sensory characteristics,A,,,1,,1,1,1,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+11.1.3.4 Orientation,,11.1.3.4 Orientation,AA,,,1,,1,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+11.1.3.5.1 Identify input purpose (open functionality),,11.1.3.5 Identify input purpose,AA,open,,1,,1,1,1,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+11.1.3.5.2 Identify input purpose (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.1.3.6 Identify Purpose,,11.1.3.6 Identify Purpose,AAA,,,,,1,1,1,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+11.1.4.1 Use of colour,,11.1.4.1 Use of colour,A,,,1,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.2 Audio control,,11.1.4.2 Audio control,A,,,1,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+11.1.4.3 Contrast (minimum),,11.1.4.3 Contrast (minimum),AA,,,1,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.4.1 Resize text (open functionality),,11.1.4.4 Resize text,AA,open,,1,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.4.2 Resize text (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.1.4.5.1 Images of text (open functionality),,11.1.4.5 Images of text,AA,open,,1,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.5.2 Images of text (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.1.4.6 Contrast (Enhanced),,11.1.4.6 Contrast (Enhanced),AAA,,,,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.7 Low or No Background Audio,,11.1.4.7 Low or No Background Audio,AAA,,,,,1,1,1,1,1,1,,1,,,,,1,,,,,,,,,,1,5
+11.1.4.8 Visual Presentation,,11.1.4.8 Visual Presentation,AAA,,,,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.9 Images of Text (No Exception),,11.1.4.9 Images of Text (No Exception),AAA,,,,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.10 Reflow,,11.1.4.10 Reflow,AA,,,1,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.11 Non-text contrast,,11.1.4.11 Non-text contrast,AA,,,1,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.12 Text spacing,,11.1.4.12 Text spacing,AA,,,1,,1,1,1,1,1,1,,1,,,,,,1,,,,,,,,,1,6
+11.1.4.13 Content on hover or focus,,11.1.4.13 Content on hover or focus,AA,,,1,,1,1,1,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+11.2.1.1.1 Keyboard (open functionality),,11.2.1.1 Keyboard,A,,,1,,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+11.2.1.1.2 Keyboard (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.2.1.2 No keyboard trap,,11.2.1.2 No keyboard trap,A,,,1,,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+11.2.1.3 Keyboard (No Exception),,11.2.1.3 Keyboard (No Exception),AAA,,,,,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+11.2.1.4.1 Character key shortcuts (open functionality),,11.2.1.4 Character key shortcuts ,A,,,1,,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+11.2.1.4.2 Character key shortcuts (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.2.2.1 Timing adjustable,,11.2.2.1 Timing adjustable,A,,,1,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+"11.2.2.2 Pause, stop, hide",,"11.2.2.2 Pause, stop, hide",A,,,1,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+11.2.2.3 No Timing,,11.2.2.3 No Timing,AAA,,,,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+11.2.2.4 Interruptions,,11.2.2.4 Interruptions,AAA,,,,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+11.2.2.5 Re-authenticating,,11.2.2.5 Re-authenticating,AAA,,,,,1,1,1,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+11.2.2.6 Timeouts,,11.2.2.6 Timeouts,AAA,,,,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+11.2.3.1 Three flashes or below threshold,,11.2.3.1 Three flashes or below threshold,A,,,1,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+11.2.3.2 Three Flashes,,11.2.3.2 Three Flashes,AAA,,,,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+11.2.3.3 Animation from Interactions,,11.2.3.3 Animation from Interactions,AAA,,,,,1,1,1,1,1,1,,1,,,,,,,1,,,,,,,,1,7
+void,,11.2.4.2 Non-web software titled,A,,,1,,1,1,1,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+11.2.4.3 Focus order,,11.2.4.3 Focus order,A,,,1,,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+11.2.4.4 Link purpose (in context),,11.2.4.4 Link purpose (in context),A,,,1,,1,1,1,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+11.2.4.6 Headings and labels,,11.2.4.6 Headings and labels,AA,,,1,,1,1,1,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+11.2.4.7 Focus visible,,11.2.4.7 Focus visible,AA,,,1,,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+11.2.4.8 Location,,11.2.4.8 Location,AAA,,,,,,1,1,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+11.2.4.9 Link Purpose (Link Only),,11.2.4.9 Link Purpose (Link Only),AAA,,,,,,1,1,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+11.2.4.10 Section Headings,,11.2.4.10 Section Headings,AAA,,,,,,1,1,1,1,1,,1,,1,,,,,,,,,,,,,1,2
+,,11.2.4.11 Focus not obscured (minimum),AA,,,1,,1,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+,,11.2.4.12 Focus Not Obscured (Enhanced),AAA,,,,,,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+,,11.2.4.13 Focus Appearance,AAA,,,,,,1,1,1,1,1,,1,,,1,,,,,,,,,,,,1,3
+11.2.5.1 Pointer gestures,,11.2.5.1 Pointer gestures,A,,,1,,1,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+11.2.5.2 Pointer cancellation,,11.2.5.2 Pointer cancellation,A,,,1,,1,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+11.2.5.3.1 Label in name (open functionality),,11.2.5.3 Label in name,A,open,,1,,1,1,,1,1,1,,1,1,,,,,,,,,,,,,,1,1
+11.2.5.3.2 Label in name (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.2.5.4 Motion actuation,,11.2.5.4 Motion actuation,A,,,1,,1,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+,,11.2.5.5 Target Size (Enhanced),AAA,,,,,,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+,,11.2.5.6 Concurrent Input Mechanisms,AAA,,,,,,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+,,11.2.5.7 Dragging movements,AA,,,1,,1,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+,,11.2.5.8 Target size (minimum),AA,,,1,,1,1,1,1,1,1,,1,,,,,,,,,1,,,,,,1,9
+11.3.1.1.1 Language of software (open functionality),,11.3.1.1 Language of non-web software,A,open,,1,,1,,,,,,,1,1,,,,,,,,,,,,,,1,1
+11.3.1.1.2 Language of software (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.3.1.3 Unusual Words,,11.3.1.3 Unusual Words,AAA,,,,,1,,1,,,,,1,,,,,,1,,,,,,,,,1,6
+11.3.1.4 Abbreviations,,11.3.1.4 Abbreviations,AAA,,,,,1,,1,,,,,1,,,,,,1,,,,,,,,,1,6
+11.3.1.5 Reading Level,,11.3.1.5 Reading Level,AAA,,,,,1,,1,,,,,1,,,,,,1,,,,,,,,,1,6
+11.3.1.6 Pronunciation,,11.3.1.6 Pronunciation,AAA,,,,,1,,1,,,,,1,,,,,,1,,,,,,,,,1,6
+11.3.2.1 On focus,,11.3.2.1 On focus,A,,,1,,1,,1,,,,,1,,,1,,,,,,,,,,,,1,3
+11.3.2.2 On input,,11.3.2.2 On input,A,,,1,,1,,1,,,,,1,,,1,,,,,,,,,,,,1,3
+void,,11.3.2.4 Consistent identification,AA,,,1,,1,1,1,,,,,1,,1,,,,,,,,,,,,,1,2
+11.3.2.5 Change on Request,,11.3.2.5 Change on Request,AAA,,,,,1,,1,,,,,1,,,1,,,,,,,,,,,,1,3
+11.3.3.1.1 Error identification (open functionality),,11.3.3.1 Error identification,A,open,,1,,1,,,,,,,1,,1,,,,,,,,,,,,,1,2
+11.3.3.1.2 Error Identification (closed functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.3.3.2 Labels or instructions,,11.3.3.2 Labels or instructions,A,,,1,,1,,1,,,,,1,,,,,,,,1,,,,,,,1,8
+11.3.3.3 Error suggestion,,11.3.3.3 Error suggestion,AA,,,1,,1,,1,,,,,1,,,,,,,,1,,,,,,,1,8
+"11.3.3.4 Error prevention (legal, financial, data)",,"11.3.3.4 Error prevention (legal, financial, data)",AA,,,1,,1,1,1,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+11.3.3.5 Help,,11.3.3.5 Help,AAA,,,,,1,,1,,,,,1,,,,,,,,1,,,,,,,1,8
+11.3.3.6 Error Prevention (All),,11.3.3.6 Error Prevention (All),AAA,,,,,1,1,1,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+,,11.3.3.7 Redundant entry,A,,,1,,1,1,1,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+,,11.3.3.8 Accessible authentication (minimum),AA,,,1,,1,1,1,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+,,11.3.3.9 Accessible Authentication (Enhanced),AAA,,,,,,1,1,1,1,1,,1,,,,,,,,1,,,,,,,1,8
+11.4.1.1.1 Parsing (open functionality),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+"11.4.1.2.1 Name, role, value (open functionality)",,"11.4.1.2 Name, role, value",A,open,,1,,1,1,,1,1,1,1,1,1,,,,,,,,,,,,,,1,1
+11.4.1.3.1 Status messages (open functionality),,11.4.1.3 Status messages,AA,open,,1,,1,1,,1,1,1,1,1,1,,,,,,,,,,,,,,1,1
+11.5.1 Closed functionality,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.5.2.1 Platform accessibility service support for software that provides a user  interface,,11.5.2.1 Platform interoperability with assistive technologies,shall,,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.2 Platform accessibility service support for assistive technologies,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.5.2.3 Use of accessibility services,,11.5.2.3 Use of accessibility services (recommendation),should,open,,,,,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.4 Assistive technology,,11.5.2.4 Assistive technology,shall,,,1,,1,1,1,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.5 Object information,,11.5.2.5 Object information,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+"11.5.2.6 Row, column, and headers",,"11.5.2.6 Row, column, and headers",shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.7 Values,,11.5.2.7 Values,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.8 Label relationships,,11.5.2.8 Label relationships,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.9 Parent-child relationships,,11.5.2.9 Parent-child relationships,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.10 Text,,11.5.2.10 Text,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.11 List of available actions,,11.5.2.11 List of available actions,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.12 Execution of available actions,,11.5.2.12 Execution of available actions,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.13 Tracking of focus and selection attributes,,11.5.2.13 Tracking of focus and selection attributes,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.14 Modification of focus and selection attributes,,11.5.2.14 Modification of focus and selection attributes,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.15 Change notification,,11.5.2.15 Change notification,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.16 Modifications of states and properties,,11.5.2.16 Modifications of states and properties,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.5.2.17 Modifications of values and text,,11.5.2.17 Modifications of values and text,shall,open,,1,,1,1,,1,1,1,1,1,,,,,,,,,,,,1,,,1,12
+11.6.1 User control of accessibility features,,11.6.1 User control of accessibility features,shall,,,1,,1,,1,,,,,1,,,,,,,,,,,,1,,,1,12
+11.6.2 No disruption of accessibility features,,11.6.2 No disruption of accessibility features,shall,,,1,,1,,1,,,,,1,,,,,,,,,,,,1,,,1,12
+11.7 User preferences,,11.7 User preferences,shall,,,1,,1,1,1,1,1,1,,1,,,,,,,,,,,,1,,,1,12
+12.1.2 Accessible documentation,,12.1 Accessible information about products ,shall,,1,1,1,1,1,1,1,1,1,,1,,,,,,,,,,,1,,,,1,11
+12.2.2 Information on accessibility and compatibility features,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.2.4 Accessible documentation,,12.2 Accessible information about services,shall,,1,1,1,1,,1,,,,1,1,,,,,,,,,,,1,,,,1,11
+12.1.1 Accessibility and compatibility features,,12.3 Accessibility and compatibility features,shall,,1,1,1,1,1,1,1,1,1,1,1,,,,,,,,,,,1,,,,1,11
+12.2.3 Effective communication,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,12.4 Electronic program guides,shall,,1,1,1,1,,1,,,,,1,,,,,,,,,,,,,1,,1,13
+,,12.5 Electronic program guide display,shall,,1,1,1,1,,1,,,,,1,,,,,,,,,,,,,1,,1,13
+13.1.2 Text relay services,,,,,,,,,,,,1,,,1,,,,,,,,,,,,,,,,
+13.1.3 Sign relay services,,,,,,,,,,,,1,,,1,,,,,,,,,,,,,,,,
+13.1.4 Lip-reading relay services,,,,,,,,,,,,1,,,1,,,,,,,,,,,,,,,,
+13.1.5 Captioned telephony services,,,,,,,,,,,,1,,,1,,,,,,,,,,,,,,,,
+13.1.6 Speech to speech relay services,,,,,,,,,,,,1,,,1,,,,,,,,,,,,,,,,
+13.2 Access to relay services,,13.1.2.2 Use of the primary user destination address in relayed communications,shall,,1,1,1,1,,,,,,1,1,,,,,,,,,,1,,,,,1,10
+13.2 Access to relay services,,13.1.2.3 Conveying of caller identifier in relayed communications for primary relay users,shall,,1,1,1,1,,,,,,1,1,,,,,,,,,,1,,,,,1,10
+13.2 Access to relay services,,13.1.2.4 Relay service invocation decision in outgoing communications,shall,,1,1,1,1,,,,,,1,1,,,,,,,,,,1,,,,,1,10
+13.2 Access to relay services,,13.1.2.5 Relay service invocation decision in incoming communications,shall,,1,1,1,1,,,,,,1,1,,,,,,,,,,1,,,,,1,10
+13.2 Access to relay services,,13.1.2.6 Relay service support requested by the primary user for emergency communications,shall,,1,1,1,1,,,,,,1,1,,,,,,,,,,1,,,,,1,10
+13.2 Access to relay services,,13.1.3.1 Relaying action in relay service communication,shall,,1,1,1,1,,,,,,1,1,,,,,,,,,,1,,,,,1,10
+13.2 Access to relay services,,13.1.3.2 Media handling in relay service communication,shall,,1,1,1,1,,,,,,1,1,,,,,,,,,,1,,,,,1,10
+13.2 Access to relay services,,13.1.3.3 Relay service support in ICT based conferences,shall,,1,1,1,1,,,,,,1,1,,,,,,,,,,1,,,,,1,10
+13.2 Access to relay services,,13.1.3.4 Relay service support during emergency communications initiated by the PSAP,shall,,1,1,1,1,,,,,,1,1,,,,,,,,,,1,,,,,1,10
+13.3 Access to emergency services,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,14.2 Special states,,,,1,,,,1,,,,,1,,,,,,,,,,,,,,,,
+,,14.3 One mode,shall,,,1,1,1,,1,,,,,1,,,,,,,,,,,,,,,,
+BITV§4a Gebärdensprache ,BITV§4a Gebärdensprache ,BITV§4a Gebärdensprache ,BITV20,,,,1,,,,,,,,1,,,,,,,,,,,,,1,,1,13
+BITV§4b Leichte Sprache ,BITV§4b Leichte Sprache ,BITV§4b Leichte Sprache ,BITV20,,,,1,,,,,,,,1,,,,,,,,,,,,,1,,1,13
+BITV§7 Erklärung zur Barrierefreiheit,BITV§7 Erklärung zur Barrierefreiheit,BITV§7 Erklärung zur Barrierefreiheit,BITV20,,,1,1,,,,,,,,1,,,,,,,,,,,,,1,,1,13
+Summe für:,Summe (A),A,90,0,61,59,61,59,73,25,73,73,73,3,90,18,9,19,3,9,3,12,8,9,0,0,0,0,0,90,
+Summe für:,Summe (AA),AA,68,0,45,42,47,43,63,20,58,58,58,3,68,5,12,6,0,6,18,0,12,9,0,0,0,0,0,68,
+Summe für:,Summe (AAA),AAA,93,,0,0,61,50,75,31,75,75,75,0,93,4,9,12,0,15,17,15,15,6,0,0,0,0,0,93,
+Summe für:,Summe (shall),shall,143,,74,113,75,113,103,68,101,115,104,26,143,2,1,9,14,11,3,1,1,3,45,10,22,3,16,141,
+Summe für:,Summe (should),should,6,,0,0,5,4,3,0,3,4,3,1,6,0,0,0,0,2,0,0,0,0,3,0,1,0,0,6,
+Summe für leer:,Summe (should),,42,396,0,1,0,0,0,1,0,5,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+Gesamt,Gesamt,Gesamt,442,396,180,215,249,269,317,145,310,330,313,33,406,29,31,46,17,43,41,28,36,27,48,10,23,3,16,398,
+Summe Pflicht (ohne AAA / should),Summe Pflicht (ohne AAA / should),Summe Pflicht (ohne AAA / should),307,,,,188,219,242,113,235,250,238,33,307,25,22,34,17,26,24,13,21,21,45,10,22,3,16,299,
