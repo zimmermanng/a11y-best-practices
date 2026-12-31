@@ -19,6 +19,8 @@ CSV_OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "csv"
 HTML_OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "html"
 HTML_INDEX = HTML_OUTPUT_DIRECTORY / "index.html"
 SOURCE_FILE_URL = "https://github.com/zimmermanng/a11y-best-practices/blob/main/test-automation"
+MIN_COLUMN_WIDTH_CH = 8
+MAX_COLUMN_WIDTH_CH = 36
 WORKBOOKS = (
     "test-automation/EN301549v4.1.1-ListOfCriteria.xlsx",
     "test-automation/EN301549v4.1.1-automation-matrix.en.xlsx",
@@ -327,6 +329,21 @@ def _style_attribute(style):
     return f' style="{html.escape(style, quote=True)}"' if style else ""
 
 
+def _column_width_ch(rows, column):
+    longest_line = max(
+        (
+            len(line.strip())
+            for _, cells in rows
+            for line in cells.get(column, "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+        ),
+        default=0,
+    )
+    return min(
+        MAX_COLUMN_WIDTH_CH,
+        max(MIN_COLUMN_WIDTH_CH, longest_line + 2),
+    )
+
+
 def _render_html(workbook_name, sheet_name, rows, max_column, cell_styles=None):
     title = html.escape(sheet_name)
     source = html.escape(workbook_name)
@@ -361,8 +378,8 @@ def _render_html(workbook_name, sheet_name, rows, max_column, cell_styles=None):
         "    .table-container::-webkit-scrollbar-thumb { background: #697586; "
         "border: 3px solid #e9edf2; border-radius: 8px; }",
         "    table { border-collapse: collapse; table-layout: fixed; "
-        "min-width: max-content; width: max-content; }",
-        "    th, td { border: 1px solid #8c959f; width: 12rem; max-width: 12rem; "
+        "width: max-content; }",
+        "    th, td { border: 1px solid #8c959f; "
         "padding: .35rem .5rem; text-align: left; vertical-align: top; "
         "white-space: normal; overflow-wrap: anywhere; "
         "writing-mode: horizontal-tb; text-orientation: mixed; }",
@@ -383,6 +400,13 @@ def _render_html(workbook_name, sheet_name, rows, max_column, cell_styles=None):
         [
             '  <div class="table-container">',
             "    <table>",
+            "      <colgroup>",
+            '        <col style="width: 4rem">',
+            *[
+                f'        <col style="width: {_column_width_ch(nonempty_rows, column)}ch">'
+                for column in data_columns
+            ],
+            "      </colgroup>",
             "      <thead>",
             "        <tr>"
             + "".join(
