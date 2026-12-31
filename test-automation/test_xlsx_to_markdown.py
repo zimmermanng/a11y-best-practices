@@ -185,6 +185,16 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertIn("border: 1px solid #8c959f", first_html)
             self.assertIn("overflow-wrap: anywhere", first_html)
             self.assertIn("table-layout: fixed", first_html)
+            self.assertIn(
+                '<colgroup>\n'
+                '        <col style="width: 4rem">\n'
+                '        <col style="width: 8ch">\n'
+                '        <col style="width: 8ch">\n'
+                '        <col style="width: 15ch">\n'
+                '        <col style="width: 36ch">\n'
+                '        <col style="width: 13ch">',
+                first_html,
+            )
             self.assertIn("font-family: &#x27;Arial&#x27;", first_html)
             self.assertIn("background-color: #FFFF00", first_html)
             self.assertIn("border-bottom: 1px solid #0000FF", first_html)
