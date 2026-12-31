@@ -5,7 +5,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from xlsx_to_markdown import convert_workbook
+from xlsx_to_markdown import _render_html_index, convert_workbook
 
 
 class ConvertWorkbookTests(unittest.TestCase):
@@ -68,11 +68,13 @@ class ConvertWorkbookTests(unittest.TestCase):
                     </worksheet>""",
                 )
 
+            html_index_entries = []
             outputs = convert_workbook(
                 workbook_path,
                 output_directory,
                 csv_output_directory,
                 html_output_directory,
+                html_index_entries,
             )
 
             self.assertEqual(
@@ -116,6 +118,13 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertIn("<th scope=\"row\">3</th>", first_html)
             self.assertFalse(
                 (html_output_directory / "example__99-removed-sheet.html").exists()
+            )
+            index = _render_html_index(html_index_entries)
+            self.assertIn(
+                '<a href="example__01-first-sheet.html">First Sheet</a>', index
+            )
+            self.assertIn(
+                '<a href="example__02-second.html">Second</a>', index
             )
 
 

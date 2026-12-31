@@ -16,6 +16,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "markdown"
 CSV_OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "csv"
 HTML_OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "html"
+HTML_INDEX = HTML_OUTPUT_DIRECTORY / "index.html"
 WORKBOOKS = (
     "test-automation/EN301549v4.1.1-ListOfCriteria.xlsx",
     "test-automation/EN301549v4.1.1-automation-matrix.en.xlsx",
@@ -178,6 +179,33 @@ def _render_html(workbook_name, sheet_name, rows, max_column):
     return "\n".join(lines) + "\n"
 
 
+def _render_html_index(worksheets):
+    lines = [
+        "<!doctype html>",
+        '<html lang="en">',
+        "<head>",
+        '  <meta charset="utf-8">',
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+        "  <title>EN 301 549 worksheets</title>",
+        "</head>",
+        "<body>",
+        "  <h1>EN 301 549 worksheets</h1>",
+    ]
+    workbook_names = dict.fromkeys(workbook_name for workbook_name, _, _ in worksheets)
+    for workbook_name in workbook_names:
+        lines.extend([f"  <h2>{html.escape(workbook_name)}</h2>", "  <ul>"])
+        for source, sheet_name, filename in worksheets:
+            if source != workbook_name:
+                continue
+            lines.append(
+                f'    <li><a href="{html.escape(filename, quote=True)}">'
+                f"{html.escape(sheet_name)}</a></li>"
+            )
+        lines.append("  </ul>")
+    lines.extend(["</body>", "</html>"])
+    return "\n".join(lines) + "\n"
+
+
 def _render_sheet(workbook_name, sheet_name, rows, max_column):
     lines = [f"# {sheet_name}", "", f"Source: `{workbook_name}`", ""]
     if not rows:
@@ -204,6 +232,7 @@ def convert_workbook(
     output_directory=OUTPUT_DIRECTORY,
     csv_output_directory=CSV_OUTPUT_DIRECTORY,
     html_output_directory=HTML_OUTPUT_DIRECTORY,
+    html_index_entries=None,
 ):
     workbook_path = Path(workbook_path)
     if not workbook_path.is_file():
@@ -262,6 +291,10 @@ def convert_workbook(
                     ),
                 )
             )
+            if html_index_entries is not None:
+                html_index_entries.append(
+                    (workbook_path.stem, sheet.get("name", ""), html_filename)
+                )
 
     for old_output in output_directory.glob(f"{workbook_stem}__*.md"):
         old_output.unlink()
@@ -283,9 +316,17 @@ def convert_workbook(
 
 
 def main():
+    html_index_entries = []
     for workbook in WORKBOOKS:
-        for output in convert_workbook(REPOSITORY_ROOT / workbook):
+        outputs = convert_workbook(
+            REPOSITORY_ROOT / workbook, html_index_entries=html_index_entries
+        )
+        for output in outputs:
             print(f"Generated {output.relative_to(REPOSITORY_ROOT)}")
+    HTML_INDEX.write_text(
+        _render_html_index(html_index_entries), encoding="utf-8"
+    )
+    print(f"Generated {HTML_INDEX.relative_to(REPOSITORY_ROOT)}")
 
 
 if __name__ == "__main__":
