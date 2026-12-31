@@ -132,6 +132,22 @@ def _render_html(workbook_name, sheet_name, rows, max_column):
         '  <meta charset="utf-8">',
         '  <meta name="viewport" content="width=device-width, initial-scale=1">',
         f"  <title>{title}</title>",
+        "  <style>",
+        "    body { font-family: system-ui, sans-serif; margin: 1rem; }",
+        "    .table-container { height: calc(100vh - 9rem); min-height: 12rem; "
+        "max-width: 100%; overflow: scroll; scrollbar-width: auto; "
+        "scrollbar-color: #697586 #e9edf2; padding-bottom: .4rem; }",
+        "    .table-container::-webkit-scrollbar { height: 16px; }",
+        "    .table-container::-webkit-scrollbar-track { background: #e9edf2; "
+        "border: 1px solid #c5cbd3; }",
+        "    .table-container::-webkit-scrollbar-thumb { background: #697586; "
+        "border: 3px solid #e9edf2; border-radius: 8px; }",
+        "    table { border-collapse: collapse; min-width: max-content; }",
+        "    th, td { border: 1px solid #8c959f; padding: .35rem .5rem; "
+        "text-align: left; vertical-align: top; }",
+        "    thead th { background: #f6f8fa; position: sticky; top: 0; }",
+        "    tbody tr:nth-child(even) { background: #f6f8fa; }",
+        "  </style>",
         "</head>",
         "<body>",
         f"  <h1>{title}</h1>",
@@ -143,7 +159,7 @@ def _render_html(workbook_name, sheet_name, rows, max_column):
 
     lines.extend(
         [
-            '  <div style="overflow-x: auto;">',
+            '  <div class="table-container">',
             "    <table>",
             "      <thead>",
             "        <tr>"
