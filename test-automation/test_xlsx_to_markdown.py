@@ -53,17 +53,42 @@ class ConvertWorkbookTests(unittest.TestCase):
                       <si><t>Title</t></si>
                       <si><t>Value | &lt;one&gt;</t></si>
                       <si><t>This is a longer value that should wrap inside its cell</t></si>
+                      <si><r><t>First line&#10;Second line</t></r></si>
                     </sst>""",
+                )
+                archive.writestr(
+                    "xl/styles.xml",
+                    """<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+                      <fonts count="2">
+                        <font><sz val="11"/><name val="Calibri"/></font>
+                        <font><b/><color rgb="FFFF0000"/><sz val="12"/><name val="Arial"/></font>
+                      </fonts>
+                      <fills count="2">
+                        <fill><patternFill patternType="none"/></fill>
+                        <fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/></patternFill></fill>
+                      </fills>
+                      <borders count="2">
+                        <border><left/><right/><top/><bottom/></border>
+                        <border><left/><right/><top/><bottom style="thin"><color rgb="FF0000FF"/></bottom></border>
+                      </borders>
+                      <cellXfs count="2">
+                        <xf fontId="0" fillId="0" borderId="0"/>
+                        <xf fontId="1" fillId="1" borderId="1">
+                          <alignment horizontal="center" vertical="center" wrapText="1"/>
+                        </xf>
+                      </cellXfs>
+                    </styleSheet>""",
                 )
                 archive.writestr(
                     "xl/worksheets/sheet1.xml",
                     """<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
                       <sheetData><row r="1"><c r="A1" t="s"><v>0</v></c>
-                      <c r="C1" t="s"><v>1</v></c>
+                      <c r="C1" t="s" s="1"><v>1</v></c>
                       <c r="E1" t="s"><v>2</v></c></row>
                       <row r="2"><c r="A2" t="inlineStr"><is><t></t></is></c></row>
-                      <row r="3"><c r="B3" t="b"><v>1</v></c></row>
+                      <row r="3"><c r="B3" t="b" s="1"><v>1</v></c></row>
                       <row r="4"><c r="D4" t="inlineStr"><is><t></t></is></c></row>
+                      <row r="5"><c r="F5" t="s"><v>3</v></c></row>
                       </sheetData>
                     </worksheet>""",
                 )
@@ -88,8 +113,8 @@ class ConvertWorkbookTests(unittest.TestCase):
                 ["example__01-first-sheet.md", "example__02-second.md"],
             )
             first_sheet = outputs[0].read_text(encoding="utf-8")
-            self.assertIn("| Row | A | B | C | D | E |", first_sheet)
-            self.assertIn("| 1 | Title |  | Value \\| <one> |  |", first_sheet)
+            self.assertIn("| Row | A | B | C | D | E | F |", first_sheet)
+            self.assertIn("| 1 | Title |  | Value \\| <one> |  | This is a longer value that should wrap inside its cell |  |", first_sheet)
             self.assertIn("| 3 |  | TRUE |  |", first_sheet)
             self.assertFalse((output_directory / "example__99-removed-sheet.md").exists())
 
@@ -110,10 +135,12 @@ class ConvertWorkbookTests(unittest.TestCase):
                         "Value | <one>",
                         "",
                         "This is a longer value that should wrap inside its cell",
+                        "",
                     ],
-                    ["", "", "", "", ""],
-                    ["", "TRUE", "", "", ""],
-                    ["", "", "", "", ""],
+                    ["", "", "", "", "", ""],
+                    ["", "TRUE", "", "", "", ""],
+                    ["", "", "", "", "", ""],
+                    ["", "", "", "", "", "First line\nSecond line"],
                 ],
             )
             self.assertFalse(
@@ -128,10 +155,19 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertIn("<th scope=\"col\">Row</th>", first_html)
             self.assertIn("<th scope=\"col\">C</th>", first_html)
             self.assertIn("<th scope=\"col\">E</th>", first_html)
+            self.assertIn("<th scope=\"col\">F</th>", first_html)
             self.assertNotIn("<th scope=\"col\">D</th>", first_html)
-            self.assertIn("<td>Value | &lt;one&gt;</td>", first_html)
+            self.assertIn("Value | &lt;one&gt;</td>", first_html)
             self.assertIn(
-                "<td>This is a longer value that should wrap inside its cell</td>",
+                "This is a longer value that should wrap inside its cell</td>",
+                first_html,
+            )
+            self.assertIn("First line<br>Second line</td>", first_html)
+            self.assertIn(
+                '<td style="font-family: &#x27;Arial&#x27;; font-size: 12pt; '
+                'font-weight: bold; color: #FF0000; background-color: #FFFF00; '
+                'border-bottom: 1px solid #0000FF; text-align: center; '
+                'vertical-align: middle; white-space: pre-wrap">Value | &lt;one&gt;</td>',
                 first_html,
             )
             self.assertIn("<th scope=\"row\">3</th>", first_html)
@@ -143,6 +179,9 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertIn("border: 1px solid #8c959f", first_html)
             self.assertIn("overflow-wrap: anywhere", first_html)
             self.assertIn("table-layout: fixed", first_html)
+            self.assertIn("font-family: &#x27;Arial&#x27;", first_html)
+            self.assertIn("background-color: #FFFF00", first_html)
+            self.assertIn("border-bottom: 1px solid #0000FF", first_html)
             self.assertFalse(
                 (html_output_directory / "example__99-removed-sheet.html").exists()
             )
