@@ -19,7 +19,7 @@ CSV_OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "csv"
 HTML_OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "html"
 HTML_INDEX = HTML_OUTPUT_DIRECTORY / "index.html"
 SOURCE_FILE_URL = "https://github.com/zimmermanng/a11y-best-practices/blob/main/test-automation"
-MIN_COLUMN_WIDTH_CH = 8
+MIN_COLUMN_WIDTH_CH = 12
 MAX_COLUMN_WIDTH_CH = 36
 WORKBOOKS = (
     "test-automation/EN301549v4.1.1-ListOfCriteria.xlsx",
