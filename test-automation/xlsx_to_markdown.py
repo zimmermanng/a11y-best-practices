@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Export each worksheet in the EN 301 549 workbooks as a Markdown table."""
+"""Export each worksheet in the EN 301 549 workbooks as Markdown and CSV."""
 
+import csv
+import io
 import posixpath
 import re
 import unicodedata
@@ -11,6 +13,7 @@ from xml.etree import ElementTree
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "markdown"
+CSV_OUTPUT_DIRECTORY = REPOSITORY_ROOT / "test-automation" / "csv"
 WORKBOOKS = (
     "test-automation/EN301549v4.1.1-ListOfCriteria.xlsx",
     "test-automation/EN301549v4.1.1-automation-matrix.en.xlsx",
@@ -105,6 +108,16 @@ def _sheet_filename(workbook_stem, index, sheet_name):
     return f"{workbook_stem}__{index:02d}-{slug}.md"
 
 
+def _render_csv(rows, max_column):
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\n")
+    rows_by_number = dict(rows)
+    for row_number in range(1, max(rows_by_number, default=0) + 1):
+        cells = rows_by_number.get(row_number, {})
+        writer.writerow([cells.get(column, "") for column in range(1, max_column + 1)])
+    return output.getvalue()
+
+
 def _render_sheet(workbook_name, sheet_name, rows, max_column):
     lines = [f"# {sheet_name}", "", f"Source: `{workbook_name}`", ""]
     if not rows:
@@ -126,13 +139,19 @@ def _render_sheet(workbook_name, sheet_name, rows, max_column):
     return "\n".join(lines) + "\n"
 
 
-def convert_workbook(workbook_path, output_directory=OUTPUT_DIRECTORY):
+def convert_workbook(
+    workbook_path,
+    output_directory=OUTPUT_DIRECTORY,
+    csv_output_directory=CSV_OUTPUT_DIRECTORY,
+):
     workbook_path = Path(workbook_path)
     if not workbook_path.is_file():
         raise FileNotFoundError(f"Workbook not found: {workbook_path}")
 
     output_directory = Path(output_directory)
+    csv_output_directory = Path(csv_output_directory)
     output_directory.mkdir(parents=True, exist_ok=True)
+    csv_output_directory.mkdir(parents=True, exist_ok=True)
     workbook_stem = workbook_path.stem
 
     with zipfile.ZipFile(workbook_path) as archive:
@@ -150,6 +169,7 @@ def convert_workbook(workbook_path, output_directory=OUTPUT_DIRECTORY):
         }
         shared_strings = _shared_strings(archive)
         sheet_outputs = []
+        csv_outputs = []
         sheets = workbook.find(f"{{{MAIN_NS}}}sheets")
         if sheets is None:
             raise ValueError(f"No worksheets found in {workbook_path}")
@@ -167,12 +187,20 @@ def convert_workbook(workbook_path, output_directory=OUTPUT_DIRECTORY):
                 workbook_path.name, sheet.get("name", ""), rows, max_column
             )
             sheet_outputs.append((filename, content))
+            csv_filename = Path(filename).with_suffix(".csv").name
+            csv_outputs.append((csv_filename, _render_csv(rows, max_column)))
 
     for old_output in output_directory.glob(f"{workbook_stem}__*.md"):
         old_output.unlink()
+    for old_output in csv_output_directory.glob(f"{workbook_stem}__*.csv"):
+        old_output.unlink()
     for filename, content in sheet_outputs:
         (output_directory / filename).write_text(content, encoding="utf-8")
-    return [output_directory / filename for filename, _ in sheet_outputs]
+    for filename, content in csv_outputs:
+        (csv_output_directory / filename).write_text(content, encoding="utf-8", newline="")
+    return [output_directory / filename for filename, _ in sheet_outputs] + [
+        csv_output_directory / filename for filename, _ in csv_outputs
+    ]
 
 
 def main():

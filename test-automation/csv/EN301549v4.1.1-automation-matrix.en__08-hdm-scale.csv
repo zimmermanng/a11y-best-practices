@@ -1,0 +1,15 @@
+Value,Meaning wrt positives,Meaning wrt negatives
+,,
+2,"True positive, with correct location information",
+1,"True positive, no or incorrect location information",
+0,,(True negatives)
+-1,"False positive, with relevant location information",False negative
+-2,"False positive, with no or irrelevant/false location information",
+Factor 0.5 for warnings (rather than errors),,
+"This scale is understood as interval scale, i.e. arithmetic means can be computed.",,
+,,
+"In addition, the following relevant confusion matrix scores should be documented:",,
+,Accuracy,
+,Precision,
+,F1-Score,
+See Wikipedia (2026). Confusion Matrix,,

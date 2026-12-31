@@ -1,3 +1,5 @@
+import csv
+import io
 import tempfile
 import unittest
 import zipfile
@@ -12,8 +14,13 @@ class ConvertWorkbookTests(unittest.TestCase):
             root = Path(directory)
             workbook_path = root / "example.xlsx"
             output_directory = root / "markdown"
+            csv_output_directory = root / "csv"
             output_directory.mkdir()
             (output_directory / "example__99-removed-sheet.md").write_text(
+                "stale", encoding="utf-8"
+            )
+            csv_output_directory.mkdir()
+            (csv_output_directory / "example__99-removed-sheet.csv").write_text(
                 "stale", encoding="utf-8"
             )
 
@@ -56,10 +63,12 @@ class ConvertWorkbookTests(unittest.TestCase):
                     </worksheet>""",
                 )
 
-            outputs = convert_workbook(workbook_path, output_directory)
+            outputs = convert_workbook(
+                workbook_path, output_directory, csv_output_directory
+            )
 
             self.assertEqual(
-                [path.name for path in outputs],
+                [path.name for path in outputs[:2]],
                 ["example__01-first-sheet.md", "example__02-second.md"],
             )
             first_sheet = outputs[0].read_text(encoding="utf-8")
@@ -67,6 +76,26 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertIn("| 1 | Title |  | Value \\| one |", first_sheet)
             self.assertIn("| 3 |  | TRUE |  |", first_sheet)
             self.assertFalse((output_directory / "example__99-removed-sheet.md").exists())
+
+            self.assertEqual(
+                [path.name for path in outputs[2:]],
+                ["example__01-first-sheet.csv", "example__02-second.csv"],
+            )
+            with (csv_output_directory / outputs[2].name).open(
+                encoding="utf-8", newline=""
+            ) as csv_file:
+                csv_rows = list(csv.reader(csv_file))
+            self.assertEqual(
+                csv_rows,
+                [
+                    ["Title", "", "Value | one"],
+                    ["", "", ""],
+                    ["", "TRUE", ""],
+                ],
+            )
+            self.assertFalse(
+                (csv_output_directory / "example__99-removed-sheet.csv").exists()
+            )
 
 
 if __name__ == "__main__":
