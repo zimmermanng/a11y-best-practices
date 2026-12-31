@@ -124,7 +124,17 @@ def _render_csv(rows, max_column):
 def _render_html(workbook_name, sheet_name, rows, max_column):
     title = html.escape(sheet_name)
     source = html.escape(workbook_name)
-    columns = ["Row"] + [_column_name(column) for column in range(1, max_column + 1)]
+    data_columns = [
+        column
+        for column in range(1, max_column + 1)
+        if any(cells.get(column, "").strip() for _, cells in rows)
+    ]
+    nonempty_rows = [
+        (row_number, cells)
+        for row_number, cells in rows
+        if any(cells.get(column, "").strip() for column in data_columns)
+    ]
+    columns = ["Row"] + [_column_name(column) for column in data_columns]
     lines = [
         "<!doctype html>",
         '<html lang="en">',
@@ -142,9 +152,12 @@ def _render_html(workbook_name, sheet_name, rows, max_column):
         "border: 1px solid #c5cbd3; }",
         "    .table-container::-webkit-scrollbar-thumb { background: #697586; "
         "border: 3px solid #e9edf2; border-radius: 8px; }",
-        "    table { border-collapse: collapse; min-width: max-content; }",
-        "    th, td { border: 1px solid #8c959f; padding: .35rem .5rem; "
-        "text-align: left; vertical-align: top; }",
+        "    table { border-collapse: collapse; table-layout: fixed; "
+        "min-width: max-content; width: max-content; }",
+        "    th, td { border: 1px solid #8c959f; width: 12rem; max-width: 12rem; "
+        "padding: .35rem .5rem; text-align: left; vertical-align: top; "
+        "white-space: normal; overflow-wrap: anywhere; }",
+        "    th:first-child, td:first-child { width: 4rem; max-width: 4rem; }",
         "    thead th { background: #f6f8fa; position: sticky; top: 0; }",
         "    tbody tr:nth-child(even) { background: #f6f8fa; }",
         "  </style>",
@@ -153,7 +166,7 @@ def _render_html(workbook_name, sheet_name, rows, max_column):
         f"  <h1>{title}</h1>",
         f'  <p>Source: <code>{source}</code></p>',
     ]
-    if not rows:
+    if not nonempty_rows:
         lines.extend(["  <p>No data in this worksheet.</p>", "</body>", "</html>"])
         return "\n".join(lines) + "\n"
 
@@ -171,10 +184,8 @@ def _render_html(workbook_name, sheet_name, rows, max_column):
             "      <tbody>",
         ]
     )
-    for row_number, cells in rows:
-        values = [str(row_number)] + [
-            cells.get(column, "") for column in range(1, max_column + 1)
-        ]
+    for row_number, cells in nonempty_rows:
+        values = [str(row_number)] + [cells.get(column, "") for column in data_columns]
         rendered_values = [html.escape(value) for value in values]
         lines.append(
             '        <tr><th scope="row">'
