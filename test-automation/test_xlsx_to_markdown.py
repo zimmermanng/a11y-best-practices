@@ -116,6 +116,10 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertIn("<th scope=\"col\">C</th>", first_html)
             self.assertIn("<td>Value | &lt;one&gt;</td>", first_html)
             self.assertIn("<th scope=\"row\">3</th>", first_html)
+            self.assertIn("overflow: scroll", first_html)
+            self.assertIn("height: calc(100vh - 9rem)", first_html)
+            self.assertIn("::-webkit-scrollbar", first_html)
+            self.assertIn("border: 1px solid #8c959f", first_html)
             self.assertFalse(
                 (html_output_directory / "example__99-removed-sheet.html").exists()
             )

@@ -4,11 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EWC</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; }
+    .table-container { height: calc(100vh - 9rem); min-height: 12rem; max-width: 100%; overflow: scroll; scrollbar-width: auto; scrollbar-color: #697586 #e9edf2; padding-bottom: .4rem; }
+    .table-container::-webkit-scrollbar { height: 16px; }
+    .table-container::-webkit-scrollbar-track { background: #e9edf2; border: 1px solid #c5cbd3; }
+    .table-container::-webkit-scrollbar-thumb { background: #697586; border: 3px solid #e9edf2; border-radius: 8px; }
+    table { border-collapse: collapse; min-width: max-content; }
+    th, td { border: 1px solid #8c959f; padding: .35rem .5rem; text-align: left; vertical-align: top; }
+    thead th { background: #f6f8fa; position: sticky; top: 0; }
+    tbody tr:nth-child(even) { background: #f6f8fa; }
+  </style>
 </head>
 <body>
   <h1>EWC</h1>
   <p>Source: <code>EN301549v4.1.1-automation-matrix.en.xlsx</code></p>
-  <div style="overflow-x: auto;">
+  <div class="table-container">
     <table>
       <thead>
         <tr><th scope="col">Row</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th><th scope="col">K</th><th scope="col">L</th><th scope="col">M</th><th scope="col">N</th><th scope="col">O</th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">S</th><th scope="col">T</th><th scope="col">U</th><th scope="col">V</th><th scope="col">W</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th><th scope="col">AA</th><th scope="col">AB</th><th scope="col">AC</th><th scope="col">AD</th><th scope="col">AE</th><th scope="col">AF</th><th scope="col">AG</th><th scope="col">AH</th><th scope="col">AI</th><th scope="col">AJ</th><th scope="col">AK</th><th scope="col">AL</th><th scope="col">AM</th><th scope="col">AN</th><th scope="col">AO</th><th scope="col">AP</th><th scope="col">AQ</th><th scope="col">AR</th><th scope="col">AS</th><th scope="col">AT</th><th scope="col">AU</th><th scope="col">AV</th><th scope="col">AW</th><th scope="col">AX</th><th scope="col">AY</th><th scope="col">AZ</th><th scope="col">BA</th><th scope="col">BB</th><th scope="col">BC</th><th scope="col">BD</th><th scope="col">BE</th><th scope="col">BF</th><th scope="col">BG</th><th scope="col">BH</th><th scope="col">BI</th><th scope="col">BJ</th><th scope="col">BK</th><th scope="col">BL</th><th scope="col">BM</th><th scope="col">BN</th><th scope="col">BO</th><th scope="col">BP</th><th scope="col">BQ</th><th scope="col">BR</th><th scope="col">BS</th><th scope="col">BT</th><th scope="col">BU</th><th scope="col">BV</th><th scope="col">BW</th><th scope="col">BX</th><th scope="col">BY</th><th scope="col">BZ</th><th scope="col">CA</th><th scope="col">CB</th><th scope="col">CC</th><th scope="col">CD</th><th scope="col">CE</th><th scope="col">CF</th><th scope="col">CG</th><th scope="col">CH</th><th scope="col">CI</th><th scope="col">CJ</th><th scope="col">CK</th><th scope="col">CL</th><th scope="col">CM</th><th scope="col">CN</th><th scope="col">CO</th><th scope="col">CP</th><th scope="col">CQ</th><th scope="col">CR</th><th scope="col">CS</th><th scope="col">CT</th><th scope="col">CU</th><th scope="col">CV</th><th scope="col">CW</th><th scope="col">CX</th><th scope="col">CY</th><th scope="col">CZ</th><th scope="col">DA</th><th scope="col">DB</th><th scope="col">DC</th><th scope="col">DD</th><th scope="col">DE</th><th scope="col">DF</th><th scope="col">DG</th><th scope="col">DH</th></tr>
