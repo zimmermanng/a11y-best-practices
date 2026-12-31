@@ -82,7 +82,8 @@ class ConvertWorkbookTests(unittest.TestCase):
                 )
                 archive.writestr(
                     "xl/worksheets/sheet1.xml",
-                    """<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+                    """<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+                      xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
                       <sheetData><row r="1"><c r="A1" t="s"><v>0</v></c>
                       <c r="C1" t="s" s="1"><v>1</v></c>
                       <c r="E1" t="s"><v>2</v></c></row>
@@ -95,7 +96,23 @@ class ConvertWorkbookTests(unittest.TestCase):
                       <c r="E5" t="inlineStr"><is><t>ok</t></is></c>
                       <c r="F5" t="s"><v>3</v></c></row>
                       </sheetData>
+                      <hyperlinks>
+                        <hyperlink ref="C1" r:id="rId1"/>
+                        <hyperlink ref="F5" r:id="rId2"/>
+                        <hyperlink ref="C3" r:id="rId3"/>
+                      </hyperlinks>
                     </worksheet>""",
+                )
+                archive.writestr(
+                    "xl/worksheets/_rels/sheet1.xml.rels",
+                    """<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+                      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+                        Target="https://example.org/?a=1&amp;b=2" TargetMode="External"/>
+                      <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+                        Target="https://example.org/details" TargetMode="External"/>
+                      <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+                        Target="javascript:alert(1)" TargetMode="External"/>
+                    </Relationships>""",
                 )
                 archive.writestr(
                     "xl/worksheets/sheet2.xml",
@@ -167,17 +184,29 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertIn("<th scope=\"col\">E</th>", first_html)
             self.assertIn("<th scope=\"col\">F</th>", first_html)
             self.assertNotIn("<th scope=\"col\">D</th>", first_html)
-            self.assertIn("Value | &lt;one&gt;</td>", first_html)
+            self.assertIn("Value | &lt;one&gt;</a></td>", first_html)
             self.assertIn(
                 "This is a longer value that should wrap inside its cell</td>",
                 first_html,
             )
-            self.assertIn("First line<br>Second line</td>", first_html)
+            self.assertIn("First line<br>Second line</a></td>", first_html)
+            self.assertIn(
+                '<a href="https://example.org/?a=1&amp;b=2">'
+                "Value | &lt;one&gt;</a></td>",
+                first_html,
+            )
+            self.assertIn(
+                '<a href="https://example.org/details">First line<br>Second line</a></td>',
+                first_html,
+            )
+            self.assertNotIn("javascript:alert", first_html)
             self.assertIn(
                 '<td style="font-family: &#x27;Arial&#x27;; font-size: 12pt; '
                 'font-weight: bold; color: #FF0000; background-color: #FFFF00; '
                 'border-bottom: 1px solid #0000FF; text-align: center; '
-                'vertical-align: middle; white-space: pre-wrap">Value | &lt;one&gt;</td>',
+                'vertical-align: middle; white-space: pre-wrap">'
+                '<a href="https://example.org/?a=1&amp;b=2">'
+                'Value | &lt;one&gt;</a></td>',
                 first_html,
             )
             self.assertIn("<th scope=\"row\">3</th>", first_html)
