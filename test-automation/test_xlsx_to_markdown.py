@@ -1,0 +1,73 @@
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from xlsx_to_markdown import convert_workbook
+
+
+class ConvertWorkbookTests(unittest.TestCase):
+    def test_exports_each_sheet_and_removes_stale_exports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workbook_path = root / "example.xlsx"
+            output_directory = root / "markdown"
+            output_directory.mkdir()
+            (output_directory / "example__99-removed-sheet.md").write_text(
+                "stale", encoding="utf-8"
+            )
+
+            with zipfile.ZipFile(workbook_path, "w") as archive:
+                archive.writestr(
+                    "xl/workbook.xml",
+                    """<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+                      xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+                      <sheets>
+                        <sheet name="First Sheet" sheetId="1" r:id="rId1"/>
+                        <sheet name="Second" sheetId="2" r:id="rId2"/>
+                      </sheets>
+                    </workbook>""",
+                )
+                archive.writestr(
+                    "xl/_rels/workbook.xml.rels",
+                    """<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+                      <Relationship Id="rId1" Target="worksheets/sheet1.xml"/>
+                      <Relationship Id="rId2" Target="worksheets/sheet2.xml"/>
+                    </Relationships>""",
+                )
+                archive.writestr(
+                    "xl/sharedStrings.xml",
+                    """<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+                      <si><t>Title</t></si><si><t>Value | one</t></si>
+                    </sst>""",
+                )
+                archive.writestr(
+                    "xl/worksheets/sheet1.xml",
+                    """<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+                      <sheetData><row r="1"><c r="A1" t="s"><v>0</v></c>
+                      <c r="C1" t="s"><v>1</v></c></row>
+                      <row r="3"><c r="B3" t="b"><v>1</v></c></row></sheetData>
+                    </worksheet>""",
+                )
+                archive.writestr(
+                    "xl/worksheets/sheet2.xml",
+                    """<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+                      <sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>Other</t></is></c></row></sheetData>
+                    </worksheet>""",
+                )
+
+            outputs = convert_workbook(workbook_path, output_directory)
+
+            self.assertEqual(
+                [path.name for path in outputs],
+                ["example__01-first-sheet.md", "example__02-second.md"],
+            )
+            first_sheet = outputs[0].read_text(encoding="utf-8")
+            self.assertIn("| Row | A | B | C |", first_sheet)
+            self.assertIn("| 1 | Title |  | Value \\| one |", first_sheet)
+            self.assertIn("| 3 |  | TRUE |  |", first_sheet)
+            self.assertFalse((output_directory / "example__99-removed-sheet.md").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
