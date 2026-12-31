@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HdM Scale</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; }
+    .table-container { height: calc(100vh - 9rem); min-height: 12rem; max-width: 100%; overflow: scroll; scrollbar-width: auto; scrollbar-color: #697586 #e9edf2; padding-bottom: .4rem; }
+    .table-container::-webkit-scrollbar { height: 16px; }
+    .table-container::-webkit-scrollbar-track { background: #e9edf2; border: 1px solid #c5cbd3; }
+    .table-container::-webkit-scrollbar-thumb { background: #697586; border: 3px solid #e9edf2; border-radius: 8px; }
+    table { border-collapse: collapse; table-layout: fixed; min-width: max-content; width: max-content; }
+    th, td { border: 1px solid #8c959f; width: 12rem; max-width: 12rem; padding: .35rem .5rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
+    th:first-child, td:first-child { width: 4rem; max-width: 4rem; }
+    thead th { background: #f6f8fa; position: sticky; top: 0; }
+    tbody tr:nth-child(even) { background: #f6f8fa; }
+  </style>
+</head>
+<body>
+  <h1>HdM Scale</h1>
+  <p>Source: <code>EN301549v4.1.1-automation-matrix.en.xlsx</code></p>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr><th scope="col">Row</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000; border-bottom: 1px solid currentColor">1</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000; border-bottom: 1px solid currentColor">Value</td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000; border-bottom: 1px solid currentColor">Meaning wrt positives</td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000; border-bottom: 1px solid currentColor">Meaning wrt negatives</td></tr>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">3</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">2</td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">True positive, with correct location information</td><td></td></tr>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">4</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">1</td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">True positive, no or incorrect location information</td><td></td></tr>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">5</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">0</td><td></td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">(True negatives)</td></tr>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">6</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">-1</td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">False positive, with relevant location information</td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">False negative</td></tr>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">7</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">-2</td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">False positive, with no or irrelevant/false location information</td><td></td></tr>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">8</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">Factor 0.5 for warnings (rather than errors)</td><td></td><td></td></tr>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">9</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">This scale is understood as interval scale, i.e. arithmetic means can be computed.</td><td></td><td></td></tr>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">11</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">In addition, the following relevant confusion matrix scores should be documented:</td><td></td><td></td></tr>
+        <tr><th scope="row">12</th><td></td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">Accuracy</td><td></td></tr>
+        <tr><th scope="row">13</th><td></td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">Precision</td><td></td></tr>
+        <tr><th scope="row">14</th><td></td><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; color: #000000">F1-Score</td><td></td></tr>
+        <tr><th scope="row" style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; text-decoration: underline; color: #0563C1">15</th><td style="font-family: &#x27;Calibri&#x27;; font-size: 11pt; text-decoration: underline; color: #0563C1">See Wikipedia (2026). Confusion Matrix</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

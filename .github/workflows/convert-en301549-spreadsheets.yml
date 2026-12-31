@@ -5,10 +5,13 @@ on:
     paths:
       - test-automation/EN301549v4.1.1-ListOfCriteria.xlsx
       - test-automation/EN301549v4.1.1-automation-matrix.en.xlsx
+      - test-automation/html/**
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: convert-en301549-spreadsheets-${{ github.ref }}
@@ -19,16 +22,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Convert worksheets to Markdown
+      - name: Export worksheets to Markdown, CSV, and HTML
         run: python3 test-automation/xlsx_to_markdown.py
-      - name: Commit generated Markdown
+      - name: Commit generated exports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add test-automation/markdown
+          git add test-automation/markdown test-automation/csv test-automation/html
           if git diff --cached --quiet; then
-            echo "Generated Markdown is already up to date."
+            echo "Generated exports are already up to date."
             exit 0
           fi
-          git commit -m "Update EN 301 549 Markdown exports"
+          git commit -m "Update EN 301 549 spreadsheet exports"
           git push
+      - name: Configure GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+      - name: Upload GitHub Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: test-automation/html
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: convert
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
