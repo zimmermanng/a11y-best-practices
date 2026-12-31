@@ -50,15 +50,21 @@ class ConvertWorkbookTests(unittest.TestCase):
                 archive.writestr(
                     "xl/sharedStrings.xml",
                     """<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-                      <si><t>Title</t></si><si><t>Value | &lt;one&gt;</t></si>
+                      <si><t>Title</t></si>
+                      <si><t>Value | &lt;one&gt;</t></si>
+                      <si><t>This is a longer value that should wrap inside its cell</t></si>
                     </sst>""",
                 )
                 archive.writestr(
                     "xl/worksheets/sheet1.xml",
                     """<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
                       <sheetData><row r="1"><c r="A1" t="s"><v>0</v></c>
-                      <c r="C1" t="s"><v>1</v></c></row>
-                      <row r="3"><c r="B3" t="b"><v>1</v></c></row></sheetData>
+                      <c r="C1" t="s"><v>1</v></c>
+                      <c r="E1" t="s"><v>2</v></c></row>
+                      <row r="2"><c r="A2" t="inlineStr"><is><t></t></is></c></row>
+                      <row r="3"><c r="B3" t="b"><v>1</v></c></row>
+                      <row r="4"><c r="D4" t="inlineStr"><is><t></t></is></c></row>
+                      </sheetData>
                     </worksheet>""",
                 )
                 archive.writestr(
@@ -82,8 +88,8 @@ class ConvertWorkbookTests(unittest.TestCase):
                 ["example__01-first-sheet.md", "example__02-second.md"],
             )
             first_sheet = outputs[0].read_text(encoding="utf-8")
-            self.assertIn("| Row | A | B | C |", first_sheet)
-            self.assertIn("| 1 | Title |  | Value \\| <one> |", first_sheet)
+            self.assertIn("| Row | A | B | C | D | E |", first_sheet)
+            self.assertIn("| 1 | Title |  | Value \\| <one> |  |", first_sheet)
             self.assertIn("| 3 |  | TRUE |  |", first_sheet)
             self.assertFalse((output_directory / "example__99-removed-sheet.md").exists())
 
@@ -98,9 +104,16 @@ class ConvertWorkbookTests(unittest.TestCase):
             self.assertEqual(
                 csv_rows,
                 [
-                    ["Title", "", "Value | <one>"],
-                    ["", "", ""],
-                    ["", "TRUE", ""],
+                    [
+                        "Title",
+                        "",
+                        "Value | <one>",
+                        "",
+                        "This is a longer value that should wrap inside its cell",
+                    ],
+                    ["", "", "", "", ""],
+                    ["", "TRUE", "", "", ""],
+                    ["", "", "", "", ""],
                 ],
             )
             self.assertFalse(
@@ -114,12 +127,22 @@ class ConvertWorkbookTests(unittest.TestCase):
             first_html = outputs[4].read_text(encoding="utf-8")
             self.assertIn("<th scope=\"col\">Row</th>", first_html)
             self.assertIn("<th scope=\"col\">C</th>", first_html)
+            self.assertIn("<th scope=\"col\">E</th>", first_html)
+            self.assertNotIn("<th scope=\"col\">D</th>", first_html)
             self.assertIn("<td>Value | &lt;one&gt;</td>", first_html)
+            self.assertIn(
+                "<td>This is a longer value that should wrap inside its cell</td>",
+                first_html,
+            )
             self.assertIn("<th scope=\"row\">3</th>", first_html)
+            self.assertNotIn('<th scope="row">2</th>', first_html)
+            self.assertNotIn('<th scope="row">4</th>', first_html)
             self.assertIn("overflow: scroll", first_html)
             self.assertIn("height: calc(100vh - 9rem)", first_html)
             self.assertIn("::-webkit-scrollbar", first_html)
             self.assertIn("border: 1px solid #8c959f", first_html)
+            self.assertIn("overflow-wrap: anywhere", first_html)
+            self.assertIn("table-layout: fixed", first_html)
             self.assertFalse(
                 (html_output_directory / "example__99-removed-sheet.html").exists()
             )
